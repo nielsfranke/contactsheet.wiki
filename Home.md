@@ -11,6 +11,7 @@ This wiki is the user guide for photographers running the app. For architecture 
 - **[[Client Review and Feedback]]** — Showcase vs Review modes, flags/likes/comments, collections, client uploads, downloads.
 - **[[Branding and Settings]]** — logo & masthead, accent color, footer, gallery defaults, watermarks, and where each setting lives.
 - **[[Self-Hosting and Deployment]]** — Docker Compose, environment variables, updating, and backups.
+- **[[Screenshots]]** — a visual tour of the admin and client experience.
 
 ## First steps
 

@@ -17,6 +17,45 @@ Open **http://localhost:8765**. On a fresh install you land on the **first-run s
 
 Database migrations run automatically on container start, so there's nothing to run by hand.
 
+## The stack
+
+One `docker compose up -d` brings up three small services — that's the whole `docker-compose.yml`:
+
+```yaml
+services:
+  backend:
+    build: { context: ., target: backend }
+    volumes:
+      - ./data:/data
+    environment:
+      SECRET_KEY: "${SECRET_KEY:-}"
+      ADMIN_USERNAME: "${ADMIN_USERNAME:-admin}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-false}"
+    restart: unless-stopped
+
+  frontend:
+    build: { context: ., target: frontend }
+    depends_on: [backend]
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports: ["${PORT:-8765}:80"]
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./data/uploads:/data/uploads:ro
+      - ./data/branding:/data/branding:ro
+    depends_on: [backend, frontend]
+    restart: unless-stopped
+```
+
+- **nginx** is the only published port; it routes `/api` to the backend, serves `/uploads` and
+  `/branding` straight from disk, and streams large uploads. Everything else goes to the frontend.
+- **No database server** — SQLite lives in the `./data` volume alongside your uploads.
+- Values like `DB_URL`/`UPLOAD_DIR` aren't listed because they already default to `/data/...` inside
+  the container; the only knobs you set are the environment variables below.
+
 ## Environment variables
 
 All are optional — leave them blank to use the setup wizard. Set them in `.env`.
