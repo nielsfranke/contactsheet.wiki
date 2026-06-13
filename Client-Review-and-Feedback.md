@@ -1,20 +1,20 @@
-# Client Collaboration
+# Client Review and Feedback
 
 ContactSheet galleries open in one of two **modes**. You pick a default per gallery and can set which mode the client view *starts* in.
 
-## Presentation vs Collaboration
+## Showcase vs Review
 
-| | **Presentation** | **Collaboration** |
+| | **Showcase** | **Review** |
 |---|---|---|
-| Feel | Polished, view-only showcase | Review & feedback workspace |
+| Feel | Polished, view-only gallery | Feedback workspace |
 | Layout | Full-bleed cover opener, your typography | Sidebar with tools + photo grid |
 | Client actions | View, (optional) download | Flag, like, comment, build collections, (optional) upload |
 
-Both modes can have downloads on or off. Switch modes and toggle features in the gallery's **Settings** (**Presentation** and **Collaboration** tabs).
+Both modes can have downloads on or off. Switch modes and toggle features in the gallery's **Settings** (**Showcase** and **Review** tabs).
 
-## Collaboration features
+## Review features
 
-Each is a per-gallery toggle under **Settings → Collaboration**:
+Each is a per-gallery toggle under **Settings → Review**:
 
 - **Color flags** — clients tag photos green / red / yellow / blue (e.g. select / reject / maybe / favourite). Flagged photos can be filtered and grouped, and exported as a filename list.
 - **Likes** — a simple heart count.
@@ -36,7 +36,7 @@ Turn on **Collections** to let a reviewer build named sets:
 - **Save as collection** with a name.
 - Click a collection to **filter** the grid to it; **download** it; or **delete** it.
 
-Collections work in both your admin in-gallery view and the client collaboration view.
+Collections work in both your admin in-gallery view and the client Review view.
 
 ## Client uploads
 
@@ -51,7 +51,7 @@ With **Client upload** enabled, gallery visitors can contribute photos (e.g. gue
 Clicking a photo opens the full-screen viewer:
 
 - **Arrow keys / swipe** to navigate, **Esc** to close.
-- **EXIF** panel, **comments** (in collaboration/admin), **download** (when enabled), and a **full-screen** toggle.
+- **EXIF** panel, **comments** (in Review/admin), **download** (when enabled), and a **full-screen** toggle.
 - The backdrop tone (dimmed / black / white / frosted) is set instance-wide in **Settings → Gallery Defaults**.
 
 ## Downloads & ZIP export

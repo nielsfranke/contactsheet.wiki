@@ -21,7 +21,7 @@ The **Footer** page configures the branding footer shown at the bottom of **ever
 
 ### Gallery Defaults
 
-- **Mode presets** — the default look & behaviour for newly created **top-level** galleries, one preset per mode (Presentation / Collaboration). Existing galleries aren't affected; sub-galleries inherit their parent instead.
+- **Mode presets** — the default look & behaviour for newly created **top-level** galleries, one preset per mode (Showcase / Review). Existing galleries aren't affected; sub-galleries inherit their parent instead.
 - **High-resolution previews** — sharper thumbnails and lightbox images for retina screens (uses more disk/bandwidth; toggling re-renders existing previews in the background).
 - **Lightbox backdrop** — the tone behind the full-screen viewer: **Dimmed**, **Black**, **White**, or **Frosted** (a translucent white). White and Frosted use dark controls. Applies to client galleries and your admin gallery view.
 
@@ -42,8 +42,8 @@ Personal admin preferences that **never** affect clients:
 Beyond the instance-wide settings above, each gallery has its own **Settings** dialog (open it from the gallery's sidebar). Tabs:
 
 - **General** — title, downloads, expiry.
-- **Presentation** — opener font & size, preview size/spacing/corners, background brightness, header image. Applies when the gallery opens in Presentation mode.
-- **Collaboration** — flags, likes, comments, collections, client upload, show filename/EXIF. See **[[Client Collaboration]]**.
+- **Showcase** — opener font & size, preview size/spacing/corners, background brightness, header image. Applies when the gallery opens in Showcase mode.
+- **Review** — flags, likes, comments, collections, client upload, show filename/EXIF. See **[[Client Review and Feedback]]**.
 - **Security** — password, **watermark**, standalone access.
 
 ### Watermarks

@@ -7,7 +7,7 @@ Everything you deliver lives in a **gallery**. Galleries can hold photos, videos
 From **All Galleries**, click **New gallery**:
 
 - Give it a **title**.
-- Pick a **mode** — **Presentation** (a polished showcase) or **Collaboration** (a review space). You can change this later and even set which mode the client view *starts* in. See **[[Client Collaboration]]**.
+- Pick a **mode** — **Showcase** (a polished, view-only gallery) or **Review** (a feedback space). You can change this later and even set which mode the client view *starts* in. See **[[Client Review and Feedback]]**.
 - Choose **Create** or **Create & Open**.
 
 Everything else (look, downloads, passwords, watermarks…) is configured afterward in the gallery's **Settings** — see **[[Branding and Settings]]**.

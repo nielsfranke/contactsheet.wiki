@@ -36,11 +36,11 @@ If clients reach galleries through a different domain than your admin host (comm
 
 The client experience depends on the gallery's **mode**:
 
-- **Presentation** — a polished, full-bleed showcase with your typography and branding.
-- **Collaboration** — a review space where clients flag, like, comment, and build collections.
+- **Showcase** — a polished, full-bleed gallery with your typography and branding.
+- **Review** — a feedback space where clients flag, like, comment, and build collections.
 
-Container galleries (sub-galleries but no own photos) show their children as cover cards with a breadcrumb. See **[[Client Collaboration]]** for the full breakdown, and **[[Branding and Settings]]** for look & feel.
+Container galleries (sub-galleries but no own photos) show their children as cover cards with a breadcrumb. See **[[Client Review and Feedback]]** for the full breakdown, and **[[Branding and Settings]]** for look & feel.
 
 ---
 
-Next: **[[Client Collaboration]]** — let clients pick favourites and give feedback.
+Next: **[[Client Review and Feedback]]** — let clients pick favourites and give feedback.

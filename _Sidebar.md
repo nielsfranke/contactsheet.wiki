@@ -3,5 +3,6 @@
 - [[Home]]
 - [[Galleries and Organizing]]
 - [[Sharing and Access]]
-- [[Client Collaboration]]
+- [[Client Review and Feedback]]
 - [[Branding and Settings]]
+- [[Self-Hosting and Deployment]]
