@@ -1,0 +1,69 @@
+# Client Collaboration
+
+ContactSheet galleries open in one of two **modes**. You pick a default per gallery and can set which mode the client view *starts* in.
+
+## Presentation vs Collaboration
+
+| | **Presentation** | **Collaboration** |
+|---|---|---|
+| Feel | Polished, view-only showcase | Review & feedback workspace |
+| Layout | Full-bleed cover opener, your typography | Sidebar with tools + photo grid |
+| Client actions | View, (optional) download | Flag, like, comment, build collections, (optional) upload |
+
+Both modes can have downloads on or off. Switch modes and toggle features in the gallery's **Settings** (**Presentation** and **Collaboration** tabs).
+
+## Collaboration features
+
+Each is a per-gallery toggle under **Settings → Collaboration**:
+
+- **Color flags** — clients tag photos green / red / yellow / blue (e.g. select / reject / maybe / favourite). Flagged photos can be filtered and grouped, and exported as a filename list.
+- **Likes** — a simple heart count.
+- **Comments** — per-photo threaded notes.
+- **Collections** — clients (and you) multi-select photos and save them as a **named set** (see below).
+- **Client uploads** — let visitors add their own photos to the gallery (see below).
+
+Clients are asked for a **reviewer name** the first time they act, so feedback is attributed.
+
+### Team voting
+
+For galleries reviewed by several people, enable **team voting**. Each reviewer flags independently under their own name, and a **Voting summary** aggregates everyone's picks — useful for agencies or couples choosing together.
+
+## Collections (saved selections)
+
+Turn on **Collections** to let a reviewer build named sets:
+
+- Enter **Select** mode, click to toggle photos (shift-click for a range, Ctrl/Cmd+A for all visible).
+- **Save as collection** with a name.
+- Click a collection to **filter** the grid to it; **download** it; or **delete** it.
+
+Collections work in both your admin in-gallery view and the client collaboration view.
+
+## Client uploads
+
+With **Client upload** enabled, gallery visitors can contribute photos (e.g. guests adding their own shots):
+
+- Uploads appear **immediately, visible to everyone**, attributed to the uploader's reviewer name.
+- There's a per-batch cap (50 files) and the usual size/type checks.
+- Because uploads are public on arrival, only enable this where you trust the audience; you can always delete unwanted photos.
+
+## The lightbox
+
+Clicking a photo opens the full-screen viewer:
+
+- **Arrow keys / swipe** to navigate, **Esc** to close.
+- **EXIF** panel, **comments** (in collaboration/admin), **download** (when enabled), and a **full-screen** toggle.
+- The backdrop tone (dimmed / black / white / frosted) is set instance-wide in **Settings → Gallery Defaults**.
+
+## Downloads & ZIP export
+
+Enable **Downloads** in the gallery settings to let clients save photos:
+
+- A **download button** appears on each photo (on hover) and in the lightbox.
+- **Download all** builds a ZIP in the background; the client gets it when it's ready.
+- If a filter or a collection is active, the download is scoped to exactly those photos.
+
+Originals are never watermarked; if a **watermark** is configured it's applied to the on-screen previews only. See **[[Branding and Settings]]**.
+
+---
+
+Next: **[[Branding and Settings]]** — make it look like *your* studio.

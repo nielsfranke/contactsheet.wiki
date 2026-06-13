@@ -1,1 +1,26 @@
-Willkommen im Wiki.
+# ContactSheet
+
+**Self-hosted photo delivery for photographers.** Upload your shoot, organize it into galleries, and share a clean link with your client — with optional passwords, watermarks, downloads, and client feedback.
+
+This wiki is the user guide for photographers running the app. For architecture and contributor notes, see the `docs/` folder in the repository.
+
+## Guides
+
+- **[[Galleries and Organizing]]** — create galleries, nest them, upload photos & video, reorder and move things around.
+- **[[Sharing and Access]]** — share links, custom URLs, passwords, expiry, and reverse-proxy domains.
+- **[[Client Collaboration]]** — presentation vs collaboration modes, flags/likes/comments, collections, client uploads, downloads.
+- **[[Branding and Settings]]** — logo & masthead, accent color, footer, gallery defaults, watermarks, and where each setting lives.
+
+## First steps
+
+1. **First-run setup.** On a fresh install, visiting `/admin` redirects you to `/setup`, where you choose your admin username and password. After that, normal login applies.
+2. **Make it yours.** Go to **Settings → Branding** to set your studio name, upload a logo, and pick an accent color. See **[[Branding and Settings]]**.
+3. **Create your first gallery.** From **All Galleries**, click **New gallery**, give it a title, and pick a mode (Presentation or Collaboration). See **[[Galleries and Organizing]]**.
+4. **Upload photos**, then **share the link**. See **[[Sharing and Access]]**.
+
+## Concepts at a glance
+
+- **Gallery** — a collection of photos (and/or sub-galleries) you share with a client.
+- **Mode** — how the client sees a gallery: **Presentation** (a polished, view-only showcase) or **Collaboration** (a review space with flags, likes, comments). You set a default and can switch per gallery.
+- **Share link** — the public URL (`/g/your-slug`) you send to clients; protect it with a password if you like.
+- **Admin vs client** — you work in `/admin`; clients only ever see the public gallery at the share link.
