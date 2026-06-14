@@ -6,4 +6,5 @@
 - [[Client Review and Feedback]]
 - [[Branding and Settings]]
 - [[Self-Hosting and Deployment]]
+- [[Translating]]
 - [[Screenshots]]
