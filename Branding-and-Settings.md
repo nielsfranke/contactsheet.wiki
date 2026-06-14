@@ -33,6 +33,19 @@ Personal admin preferences that **never** affect clients:
 - **Gallery photo grid** — match the client view, or use your own density (layout, size, spacing, corners) while you work inside a gallery.
 - **Gallery overview** — the cover grid on **All Galleries**: thumbnail size, cover shape (square/aspect), spacing, corners, and sort order.
 
+## Notifications
+
+Get a message when something happens in a gallery — a client leaves a **comment**, saves a **selection**, **flags/likes/votes** a photo, or **opens the share link**. Found under **Settings → Notifications**.
+
+- **Master switch** — turn notifications on or off for the whole instance. You can silence an individual gallery from its own **Settings → General** ("Notify me about this gallery").
+- **Events** — choose which kinds of activity to hear about. "Share link opened" is chatty, so it's off by default.
+- **Channels** — where notifications are sent. Pick a service and fill in the fields — no need to know any URL syntax:
+  - **Email** (your SMTP server), **Pushover**, **ntfy**, **Discord**, **Telegram**, **Slack**.
+  - **Custom** — paste a raw [Apprise](https://github.com/caronc/apprise/wiki) URL for any of the 100+ other services Apprise supports.
+  - Add as many channels as you like; each has an **Enabled** switch and a **Test** button that sends a one-off message so you can confirm it works.
+  - Secret fields (tokens, passwords) are hidden after saving — leave them blank to keep the stored value, or type a new one to replace it.
+- **Bundling window** — how often queued events are sent (15–3600 s). Bursts within the window are combined into a single message per gallery, so a client flagging 30 photos doesn't flood your inbox.
+
 ## General
 
 - **Public base URL** — the origin used to build client share links when galleries are reached through a reverse proxy on a different domain. See **[[Sharing and Access]]**.
