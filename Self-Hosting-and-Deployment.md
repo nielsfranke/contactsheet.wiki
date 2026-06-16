@@ -1,6 +1,6 @@
 # Self-Hosting and Deployment
 
-ContactSheet ships as **Docker Compose** with three services — `backend` (FastAPI), `frontend` (Next.js), and `nginx` (routing + static files). Everything persists to a single `./data` directory.
+ContactSheet ships as **Docker Compose** with three services — `backend` (FastAPI), `frontend` (Next.js), and `nginx` (routing + static files). State persists to two host directories: `./data` and `./uploads`.
 
 ## Quick start
 
@@ -13,13 +13,34 @@ docker compose up -d
 
 Open **http://localhost:8765**. On a fresh install you land on the **first-run setup wizard** — create your admin username and password in the browser. No secrets are required in `.env`.
 
-> **Non-interactive setup:** set `ADMIN_PASSWORD` (and optionally `SECRET_KEY`) in `.env` before the first boot and setup completes automatically.
+> **Non-interactive setup:** set `ADMIN_PASSWORD` (and optionally `SECRET_KEY`) in `.env` before the first boot and setup completes automatically. `SECRET_KEY` is auto-generated and persisted to the database if you leave it blank.
 
 Database migrations run automatically on container start, so there's nothing to run by hand.
 
-## The stack
+## Run pre-built images (no local build)
 
-One `docker compose up -d` brings up three small services — that's the whole `docker-compose.yml`:
+`docker compose up -d` builds from source. To skip the build and pull the published multi-arch images (`linux/amd64` + `linux/arm64`) instead:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+| Image | Tags |
+|---|---|
+| `forgejo.nielsbox.cc/niels/contactsheet-backend` | `latest`, `0.9.5` |
+| `forgejo.nielsbox.cc/niels/contactsheet-frontend` | `latest`, `0.9.5` |
+
+Pin a release or point at a different registry via `.env` — e.g. `TAG=0.9.5`, or `REGISTRY=ghcr.io/<user>` once mirrored to another host. The `nginx` service uses the stock upstream image.
+
+## Storage layout
+
+Data is split across **two directories** so you can back them up — or place them on different disks — independently:
+
+| Directory | Contents |
+|---|---|
+| `./data` | SQLite database, settings, branding & watermark assets, generated ZIP exports |
+| `./uploads` | the photos & videos (plus generated thumbnails / watermark cache) |
 
 ```yaml
 services:
@@ -27,6 +48,7 @@ services:
     build: { context: ., target: backend }
     volumes:
       - ./data:/data
+      - ./uploads:/data/uploads
     environment:
       SECRET_KEY: "${SECRET_KEY:-}"
       ADMIN_USERNAME: "${ADMIN_USERNAME:-admin}"
@@ -43,18 +65,21 @@ services:
     image: nginx:alpine
     ports: ["${PORT:-8765}:80"]
     volumes:
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
-      - ./data/uploads:/data/uploads:ro
+      - ./uploads:/data/uploads:ro
       - ./data/branding:/data/branding:ro
     depends_on: [backend, frontend]
     restart: unless-stopped
 ```
 
-- **nginx** is the only published port; it routes `/api` to the backend, serves `/uploads` and
-  `/branding` straight from disk, and streams large uploads. Everything else goes to the frontend.
-- **No database server** — SQLite lives in the `./data` volume alongside your uploads.
-- Values like `DB_URL`/`UPLOAD_DIR` aren't listed because they already default to `/data/...` inside
-  the container; the only knobs you set are the environment variables below.
+- **nginx** is the only published port; it routes `/api` to the backend, serves `/uploads` and `/branding` straight from disk, and streams large uploads. Everything else goes to the frontend.
+- **No database server** — SQLite lives in the `./data` directory.
+- `DB_URL`/`UPLOAD_DIR` aren't listed because they already default to `/data/...` inside the container.
+
+### Permissions
+
+The API serves as a non-root user (**UID 1001**). The backend starts as root only to fix ownership of the `/data` + `/data/uploads` mount points, then drops to UID 1001 — so even a bind mount pointed at an **existing** directory on another disk (e.g. `/mnt/Media/ContactSheet`) becomes writable automatically; no manual `chown` needed.
+
+The only exception is if you pin a non-root user yourself (a `user:` override in `docker-compose.yml`): then the self-fix is skipped and you must make the directory writable by that UID, e.g. `sudo chown -R 1001:1001 /mnt/Media/ContactSheet` or `setfacl -R -m u:1001:rwx /mnt/Media/ContactSheet`.
 
 ## Environment variables
 
@@ -67,38 +92,54 @@ All are optional — leave them blank to use the setup wizard. Set them in `.env
 | `ADMIN_PASSWORD` | _wizard_ | Admin password; if unset you create it on first run in the browser. |
 | `PORT` | `8765` | Host port nginx is exposed on. |
 | `COOKIE_SECURE` | `false` | Set `true` when served over HTTPS so the auth cookie is marked Secure. |
+| `ACCESS_TOKEN_TTL` | `86400` (24h) | Admin session length for a normal login. |
+| `REMEMBER_TOKEN_TTL` | `2592000` (30d) | Admin session length when "Remember me" is checked. |
+| `REGISTRY` / `TAG` | `forgejo.nielsbox.cc/niels` / `latest` | Image source when pulling pre-built images. |
 
-Other limits (video size, token TTLs, thumbnail sizes, etc.) have sensible defaults in `backend/app/config.py` and can be overridden via the same `.env` if you build your own image.
+Other limits (video size, thumbnail sizes, etc.) have sensible defaults in `backend/app/config.py` and can be overridden via the same `.env` if you build your own image.
 
 ## Behind a reverse proxy (HTTPS)
 
 Run something like **Nginx Proxy Manager** or Caddy in front of the container:
 
 - Point a proxy host at your Docker host on the `PORT` you exposed (default `8765`).
-- Enable **WebSockets** and terminate SSL there (e.g. Let's Encrypt).
+- Enable **WebSockets** (required for live updates) and terminate SSL there (e.g. Let's Encrypt).
 - Set `COOKIE_SECURE=true` in `.env` so the admin cookie is HTTPS-only.
 - If clients reach galleries on a **different domain** than your admin host, set the **Public base URL** in **Settings → General** so share links use the right origin. See **[[Sharing and Access]]**.
 
 ## Updating
 
 ```bash
+docker compose pull   # if you run pre-built images
+docker compose up -d
+```
+
+Or rebuild from source:
+
+```bash
 git pull
 docker compose up -d --build
 ```
 
-Migrations run on start, so a rebuild applies any new schema automatically.
+Migrations run on start, so an update applies any new schema automatically.
+
+> **Upgrading from a single-volume install?** The media moved out of `./data/uploads` into its own `./uploads` directory. Do the one-time move while the stack is stopped:
+> ```bash
+> docker compose down
+> mv data/uploads uploads
+> docker compose up -d
+> ```
+> (`./data` keeps the database, settings, branding and watermarks.)
 
 ## Backups
 
-All state lives in **`./data`**:
+Snapshot **both** `./data` and `./uploads`:
 
-- `contactsheet.db` — the SQLite database (galleries, settings, comments, etc.)
-- `uploads/` — original photos & videos and generated previews
-- `branding/`, `watermarks/`, `exports/` — logos, watermark images, and generated ZIPs
+- `./data/contactsheet.db` — the SQLite database (galleries, settings, comments, etc.)
+- `./data/branding/`, `./data/watermarks/`, `./data/exports/` — logos, watermark images, generated ZIPs
+- `./uploads/` — original photos & videos and generated previews
 
-To back up, snapshot the whole `./data` directory. For a consistent database copy while running, stop the stack first (`docker compose down`) or use SQLite's online backup — the DB runs in WAL mode, so a naive file copy mid-write can miss recent changes.
-
-Restoring is just putting `./data` back and `docker compose up -d`.
+For a consistent database copy while running, stop the stack first (`docker compose down`) or use SQLite's online backup — the DB runs in WAL mode, so a naive file copy mid-write can miss recent changes. Restoring is just putting both directories back and `docker compose up -d`.
 
 ## Resources & health
 
