@@ -8,7 +8,7 @@ This wiki is the user guide for photographers running the app. For architecture 
 
 - **[[Galleries and Organizing]]** — create galleries, nest them, upload photos & video, reorder and move things around.
 - **[[Sharing and Access]]** — share links, custom URLs, passwords, expiry, and reverse-proxy domains.
-- **[[Client Review and Feedback]]** — Showcase vs Review modes, flags/likes/comments, collections, client uploads, downloads.
+- **[[Client Review and Feedback]]** — Showcase vs Review modes, flags/likes/comments, annotations, collections, client uploads (with optional approval), live updates, downloads.
 - **[[Branding and Settings]]** — logo & masthead, accent color, footer, gallery defaults, watermarks, and where each setting lives.
 - **[[Self-Hosting and Deployment]]** — Docker Compose, environment variables, updating, and backups.
 - **[[Translating]]** — help translate the app into your language via Weblate (no code required).

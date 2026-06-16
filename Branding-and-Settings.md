@@ -12,6 +12,7 @@ Your studio identity, in one place.
 - **Tagline** — an optional small line under the name (e.g. "Wedding Photography").
 - **Name font & color** — pick a display font and color for the studio name, for a wordmark feel without a logo image.
 - **Accent color** — buttons and highlights across the admin UI, plus accent details in client galleries (footer icons, mode chips, etc.).
+- **App icon & favicon** — derived automatically from your branding: your **logo** if uploaded, else a **monogram** of your studio name on your accent color, else a default mark. ContactSheet is also **installable** as an app ("Add to Home Screen" / desktop) — the install icon and its theme color follow your branding too. (Browsers cache favicons hard; a change may need a refresh or a fresh tab to show.)
 
 ### Footer
 
@@ -52,12 +53,12 @@ Get a message when something happens in a gallery — a client leaves a **commen
 
 ## Per-gallery settings
 
-Beyond the instance-wide settings above, each gallery has its own **Settings** dialog (open it from the gallery's sidebar). Tabs:
+Beyond the instance-wide settings above, each gallery has its own **Settings** dialog (open it from the gallery's sidebar). Changes **save automatically** as you make them (a subtle "Saving…/Saved" indicator shows progress) — there's no Save button; just close the dialog when you're done. *Applying settings to sub-galleries* and *setting a password* stay explicit buttons. Tabs:
 
-- **General** — title, downloads, expiry.
-- **Showcase** — opener font & size, preview size/spacing/corners, background brightness, header image. Applies when the gallery opens in Showcase mode.
-- **Review** — flags, likes, comments, collections, client upload, show filename/EXIF. See **[[Client Review and Feedback]]**.
-- **Security** — password, **watermark**, standalone access.
+- **General** — title, subtitle, downloads, client uploads (+ optional approval queue), and per-gallery notifications.
+- **Look** — grid & lightbox appearance: layout, preview size/spacing/corners, background brightness, and show filename / EXIF / IPTC. In **Showcase** mode it also has the **opener** (header image, heading font & size).
+- **Review** *(Review mode only)* — client feedback: color flags, likes, team voting, comments, annotations, collections. See **[[Client Review and Feedback]]**.
+- **Security** — password, expiry, standalone access, and **watermark**.
 
 ### Watermarks
 

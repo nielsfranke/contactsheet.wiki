@@ -17,16 +17,17 @@ Both modes can have downloads on or off. Switch modes and toggle features in the
 Each is a per-gallery toggle under **Settings → Review**:
 
 - **Color flags** — clients tag photos green / red / yellow / blue (e.g. select / reject / maybe / favourite). Flagged photos can be filtered and grouped, and exported as a filename list.
-- **Likes** — a simple heart count.
+- **Likes** — a per-photo heart; **one like per person** and toggleable (clients can un-like). The heart shows filled only for photos *they* liked.
 - **Comments** — per-photo threaded notes.
+- **Annotations** — clients draw a freehand mark straight on a photo, each carrying a written note; marks are numbered and linked to the comment list. Requires Comments.
 - **Collections** — clients (and you) multi-select photos and save them as a **named set** (see below).
 - **Client uploads** — let visitors add their own photos to the gallery (see below).
 
-Clients are asked for a **reviewer name** the first time they act, so feedback is attributed.
+Clients are asked for a **reviewer name** the first time they act, so feedback is attributed. Feedback also appears **live** — comments, flags, likes, votes and new uploads show up in every open viewer in real time, without a refresh.
 
 ### Team voting
 
-For galleries reviewed by several people, enable **team voting**. Each reviewer flags independently under their own name, and a **Voting summary** aggregates everyone's picks — useful for agencies or couples choosing together.
+For galleries reviewed by several people, enable **team voting** (it builds on **Color flags**, so enable those too). Each reviewer flags independently under their own name, and a **Voting summary** aggregates everyone's picks — useful for agencies or couples choosing together. (With team voting on, the simple Likes heart is hidden in favour of the per-reviewer flags.)
 
 ## Collections (saved selections)
 
@@ -43,15 +44,16 @@ Collections work in both your admin in-gallery view and the client Review view.
 With **Client upload** enabled, gallery visitors can contribute photos (e.g. guests adding their own shots):
 
 - Uploads appear **immediately, visible to everyone**, attributed to the uploader's reviewer name.
+- Prefer to vet them first? Turn on **Require approval** (nested under Client upload in **Settings → General**): uploads then land in an **approval queue**, hidden from the public until you approve them. A banner above the admin grid shows how many are pending, and each pending photo has **Approve** / **Reject** on hover.
 - There's a per-batch cap (50 files) and the usual size/type checks.
-- Because uploads are public on arrival, only enable this where you trust the audience; you can always delete unwanted photos.
+- Without moderation, uploads are public on arrival, so only enable that where you trust the audience; you can always delete unwanted photos.
 
 ## The lightbox
 
 Clicking a photo opens the full-screen viewer:
 
-- **Arrow keys / swipe** to navigate, **Esc** to close.
-- **EXIF** panel, **comments** (in Review/admin), **download** (when enabled), and a **full-screen** toggle.
+- **Arrow keys / swipe** to navigate, **Esc** to close (touch gestures: swipe sideways to move, swipe down to dismiss).
+- **EXIF** and **IPTC** metadata panels, **comments** & **annotations** (in Review/admin), **download** (when enabled), and a **full-screen** toggle.
 - The backdrop tone (dimmed / black / white / frosted) is set instance-wide in **Settings → Gallery Defaults**.
 
 ## Downloads & ZIP export
