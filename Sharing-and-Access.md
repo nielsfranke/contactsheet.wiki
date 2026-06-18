@@ -10,7 +10,7 @@ Open a gallery and click **Share**. The dialog shows the full link (`https://you
 
 The slug after `/g/` is editable. In the Share dialog you can:
 
-- **Use gallery name** — slugifies the title (e.g. `smith-wedding`, with `-2`/`-3` on collision).
+- **Use gallery name** — slugifies the title (e.g. `acme-corporate`, with `-2`/`-3` on collision).
 - **Random short** — an 8-character code.
 - **Custom** — type your own (lowercase letters, numbers, hyphens). You'll get a warning if it's already taken.
 

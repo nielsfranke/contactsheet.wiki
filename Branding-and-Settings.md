@@ -9,7 +9,7 @@ Your studio identity, in one place.
 - **Studio name** — shown in the admin sidebar and the client gallery header.
 - **Logo** — upload PNG/JPEG/WebP/SVG. Shown in the sidebar masthead and the gallery header.
 - **Sidebar display** — choose **Logo + name**, **Logo only**, or **Name only**. (With no logo uploaded, the name always shows so the box is never empty.)
-- **Tagline** — an optional small line under the name (e.g. "Wedding Photography").
+- **Tagline** — an optional small line under the name (e.g. "Portrait Photography").
 - **Name font & color** — pick a display font and color for the studio name, for a wordmark feel without a logo image.
 - **Accent color** — buttons and highlights across the admin UI, plus accent details in client galleries (footer icons, mode chips, etc.).
 - **App icon & favicon** — derived automatically from your branding: your **logo** if uploaded, else a **monogram** of your studio name on your accent color, else a default mark. ContactSheet is also **installable** as an app ("Add to Home Screen" / desktop) — the install icon and its theme color follow your branding too. (Browsers cache favicons hard; a change may need a refresh or a fresh tab to show.)
