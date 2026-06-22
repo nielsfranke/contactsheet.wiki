@@ -38,6 +38,13 @@ Open a gallery and **drag files onto the upload zone**, or click **Upload**. Pro
 
 ![A gallery's admin view: per-gallery sidebar beside the photo grid and upload zone](screenshots/04-admin-gallery.jpg)
 
+**Photos** — JPEG, PNG, WebP, **TIFF**, **PSD**, and **camera RAW** (CR2, CR3, NEF, ARW, RAF, ORF, RW2, DNG, and more) are all accepted. Your original files are stored and downloaded untouched; the gallery, lightbox, and ZIP exports use fast JPEG previews generated on upload. A few deliberate limits keep the app lean on a modest self-hosted box:
+
+- **RAW** is previewed from the **camera's embedded JPEG** — no slow demosaic and no heavyweight RAW engine baked into the image. Modern cameras embed a full-resolution preview; some older compacts embed only a small one, so their preview is lower-res. The original RAW always downloads in full.
+- **PSD** shows its flattened composite — save with *Maximize Compatibility* in Photoshop so a preview is embedded; layers aren't read. **PSB** (Photoshop large-document) isn't supported.
+- The default per-file upload limit is **300 MB** (configurable). Unrecognized files are rejected with a clear message.
+- **Content search**, when enabled, indexes these formats too — for RAW it uses the same embedded preview.
+
 **Video** is supported with **no transcoding** — files are stored and streamed as-is:
 
 - Accepted: **MP4, MOV, WebM**, up to **2 GB**.
