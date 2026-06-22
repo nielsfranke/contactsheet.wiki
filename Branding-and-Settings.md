@@ -2,6 +2,8 @@
 
 Settings live at **/admin/settings**, grouped by topic. This page covers what each group does.
 
+![Instance settings — branding, gallery defaults and workspace](screenshots/07-admin-settings.jpg)
+
 ## Branding
 
 Your studio identity, in one place.
@@ -17,6 +19,8 @@ Your studio identity, in one place.
 ### Footer
 
 The **Footer** page configures the branding footer shown at the bottom of **every client gallery**: business name, website link, and accent-colored contact/social icons (email, phone, Instagram, Facebook, X, TikTok, YouTube, LinkedIn). Toggle it on and fill in only the fields you want.
+
+![The branding footer at the bottom of a client gallery: website and accent-coloured contact icons](screenshots/11-branding-footer.jpg)
 
 ## Client galleries
 
@@ -59,6 +63,8 @@ Beyond the instance-wide settings above, each gallery has its own **Settings** d
 - **Look** — grid & lightbox appearance: layout, preview size/spacing/corners, background brightness, and show filename / EXIF / IPTC. In **Showcase** mode it also has the **opener** (header image, heading font & size).
 - **Review** *(Review mode only)* — client feedback: color flags, likes, team voting, comments, annotations, collections. See **[[Client Review and Feedback]]**.
 - **Security** — password, expiry, standalone access, and **watermark**.
+
+![The per-gallery Settings dialog: pick the client mode and fine-tune each tab](screenshots/10-edit-gallery-dialog.jpg)
 
 ### Watermarks
 

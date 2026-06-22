@@ -12,6 +12,8 @@ ContactSheet galleries open in one of two **modes**. You pick a default per gall
 
 Both modes can have downloads on or off. Switch modes and toggle features in the gallery's **Settings** (**Showcase** and **Review** tabs).
 
+![Review mode: a tools sidebar beside the photo grid, where clients flag, like and comment](screenshots/09-collaboration-review.jpg)
+
 ## Review features
 
 Each is a per-gallery toggle under **Settings → Review**:
@@ -55,6 +57,8 @@ Clicking a photo opens the full-screen viewer:
 - **Arrow keys / swipe** to navigate, **Esc** to close (touch gestures: swipe sideways to move, swipe down to dismiss).
 - **EXIF** and **IPTC** metadata panels, **comments** & **annotations** (in Review/admin), **download** (when enabled), and a **full-screen** toggle.
 - The backdrop tone (dimmed / black / white / frosted) is set instance-wide in **Settings → Gallery Defaults**.
+
+![The full-screen lightbox with navigation, metadata and download controls](screenshots/06-lightbox.jpg)
 
 ## Downloads & ZIP export
 

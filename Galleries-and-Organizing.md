@@ -10,6 +10,8 @@ From **All Galleries**, click **New gallery**:
 - Pick a **mode** — **Showcase** (a polished, view-only gallery) or **Review** (a feedback space). You can change this later and even set which mode the client view *starts* in. See **[[Client Review and Feedback]]**.
 - Choose **Create** or **Create & Open**.
 
+![Create-gallery dialog: a title and a Showcase/Review mode choice](screenshots/03-new-gallery-dialog.jpg)
+
 Everything else (look, downloads, passwords, watermarks…) is configured afterward in the gallery's **Settings** — see **[[Branding and Settings]]**.
 
 ### Sub-galleries
@@ -28,9 +30,13 @@ Inside a gallery's admin view, use the **Sub-Galleries** section to create a chi
 
 The current folder is in the URL (`/admin/galleries?folder=…`), so Back, refresh, and bookmarks all work.
 
+![All Galleries: a folder tree on the left, cover cards for the current folder](screenshots/02-admin-galleries.jpg)
+
 ## Uploading photos & video
 
 Open a gallery and **drag files onto the upload zone**, or click **Upload**. Progress is shown while images are processed into thumbnails and previews in the background.
+
+![A gallery's admin view: per-gallery sidebar beside the photo grid and upload zone](screenshots/04-admin-gallery.jpg)
 
 **Video** is supported with **no transcoding** — files are stored and streamed as-is:
 
@@ -54,8 +60,8 @@ Inside a gallery:
 You can rearrange the whole tree by dragging:
 
 - Drag a gallery **onto another** to nest it inside.
-- Drag it onto the **"top level"** drop zone to un-nest it.
-- In **All Galleries**, switch on **Organize** mode to drag cover cards around; you can also drag onto the left tree.
+- Drag it onto the **"Drop here to move to top level"** strip above the grid to un-nest it.
+- Dragging is **always on** in **All Galleries** — drag cover cards onto each other or onto a folder in the left tree; every move shows an **Undo** toast. (On touch devices, use the tile's **kebab → "Move to gallery…"** picker instead.)
 
 Nesting is **unlimited**. The only thing blocked is moving a gallery into itself or one of its own descendants.
 
