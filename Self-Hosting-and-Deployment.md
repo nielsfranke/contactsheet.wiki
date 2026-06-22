@@ -92,6 +92,7 @@ All are optional — leave them blank to use the setup wizard. Set them in `.env
 | `ADMIN_PASSWORD` | _wizard_ | Admin password; if unset you create it on first run in the browser. |
 | `PORT` | `8765` | Host port nginx is exposed on. |
 | `COOKIE_SECURE` | `false` | Set `true` when served over HTTPS so the auth cookie is marked Secure. |
+| `TRUSTED_PROXY_HOPS` | `1` | Number of trusted reverse proxies in front of the app. `1` = the bundled nginx only. Set `2` when an **extra** proxy fronts the stack (e.g. Nginx Proxy Manager / Caddy → bundled nginx) so rate limiting and the activity log see the real client IP, not the proxy's. |
 | `ACCESS_TOKEN_TTL` | `86400` (24h) | Admin session length for a normal login. |
 | `REMEMBER_TOKEN_TTL` | `2592000` (30d) | Admin session length when "Remember me" is checked. |
 | `REGISTRY` / `TAG` | `ghcr.io/nielsfranke` / `latest` | Image source when pulling pre-built images. |
@@ -105,6 +106,7 @@ Run something like **Nginx Proxy Manager** or Caddy in front of the container:
 - Point a proxy host at your Docker host on the `PORT` you exposed (default `8765`).
 - Enable **WebSockets** (required for live updates) and terminate SSL there (e.g. Let's Encrypt).
 - Set `COOKIE_SECURE=true` in `.env` so the admin cookie is HTTPS-only.
+- Set `TRUSTED_PROXY_HOPS=2` in `.env`. Your proxy is a second hop in front of the bundled nginx, so without this the activity log and rate limiter see your proxy's IP for every visitor instead of the real client. (Leave it at the default `1` if nothing fronts the bundled nginx.)
 - If clients reach galleries on a **different domain** than your admin host, set the **Public base URL** in **Settings → General** so share links use the right origin. See **[[Sharing and Access]]**.
 
 ## Updating
