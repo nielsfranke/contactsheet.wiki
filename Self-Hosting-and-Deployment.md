@@ -5,7 +5,7 @@ ContactSheet ships as **Docker Compose** with three services — `backend` (Fast
 ## Quick start
 
 ```bash
-git clone https://your-git-host/contactsheet.git contactsheet
+git clone https://github.com/nielsfranke/contactsheet.git contactsheet
 cd contactsheet
 cp .env.example .env
 docker compose up -d
@@ -28,10 +28,10 @@ docker compose up -d
 
 | Image | Tags |
 |---|---|
-| `forgejo.nielsbox.cc/niels/contactsheet-backend` | `latest`, `0.9.5` |
-| `forgejo.nielsbox.cc/niels/contactsheet-frontend` | `latest`, `0.9.5` |
+| `ghcr.io/nielsfranke/contactsheet-backend` | `latest`, `1.0.6` |
+| `ghcr.io/nielsfranke/contactsheet-frontend` | `latest`, `1.0.6` |
 
-Pin a release or point at a different registry via `.env` — e.g. `TAG=0.9.5`, or `REGISTRY=ghcr.io/<user>` once mirrored to another host. The `nginx` service uses the stock upstream image.
+Pin a release or point at a different registry via `.env` — e.g. `TAG=1.0.6`, or `REGISTRY=ghcr.io/<user>` once mirrored to another host. The `nginx` service uses the stock upstream image.
 
 ## Storage layout
 
@@ -94,7 +94,7 @@ All are optional — leave them blank to use the setup wizard. Set them in `.env
 | `COOKIE_SECURE` | `false` | Set `true` when served over HTTPS so the auth cookie is marked Secure. |
 | `ACCESS_TOKEN_TTL` | `86400` (24h) | Admin session length for a normal login. |
 | `REMEMBER_TOKEN_TTL` | `2592000` (30d) | Admin session length when "Remember me" is checked. |
-| `REGISTRY` / `TAG` | `forgejo.nielsbox.cc/niels` / `latest` | Image source when pulling pre-built images. |
+| `REGISTRY` / `TAG` | `ghcr.io/nielsfranke` / `latest` | Image source when pulling pre-built images. |
 
 Other limits (video size, thumbnail sizes, etc.) have sensible defaults in `backend/app/config.py` and can be overridden via the same `.env` if you build your own image.
 
