@@ -57,8 +57,9 @@ Inside a gallery:
 
 - **Reorder** — with **Manual** sort active, drag thumbnails to set their order.
 - **Sort** — by Manual, File Name, Date Added, or **Capture Date** (EXIF `DateTimeOriginal`; photos without a capture date sort last). The sort you pick is **remembered as your default** for the next gallery, and the client gallery starts from that same default (the **All Galleries** overview sorts by date, newest first).
-- **Group** — optionally group the grid by color flag.
-- **Filter** — by filename, flag, or comments.
+- **Group** — optionally group the grid by color flag (or by star rating, in stars mode).
+- **Filter** — by filename, flag/rating, or comments.
+- **Copy filenames** — export the current (filtered) selection as a filename list to **Copy to clipboard** or **Download** as a file: a plain `.txt` list (paste into Lightroom's Filename filter, Capture One, Photo Mechanic) or a `.csv` review sheet with one row per photo (`filename, rating, flag, likes, comments`). Choose the separator, optionally strip extensions (so `IMG_1234` matches the RAW too), and optionally fold in every photo from nested sub-galleries.
 - **Move a photo** — drag a thumbnail onto a sub-gallery card or a folder in the left tree, or use the tile's **kebab → "Move to gallery…"** picker. Moves show a toast with **Undo**.
 - **Header & cover** — set a **header image** (the strip atop the gallery) and a **cover image** (the thumbnail shown on cards).
 

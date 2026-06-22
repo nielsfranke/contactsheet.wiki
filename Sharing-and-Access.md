@@ -16,6 +16,10 @@ The slug after `/g/` is editable. In the Share dialog you can:
 
 A short, guessable slug is convenient but easier to find. If a gallery has **no password** and a non-random slug, the Share dialog warns you — add a password for anything sensitive.
 
+### Link previews
+
+When you paste a share link into iMessage, WhatsApp, Slack, Discord, and the like, it **unfurls** into a rich preview with the gallery's **name** and **cover image** (Open Graph / Twitter card) instead of a bare URL. Password-protected galleries reveal the name but **never** the cover. The preview is generated without touching your activity log — a link-scraper unfurl never counts as a client opening the gallery.
+
 ## Passwords
 
 Set a **password** in the gallery's **Settings → Security**. Clients then hit a password gate before they can view the gallery. This is the privacy mechanism for guessable links.

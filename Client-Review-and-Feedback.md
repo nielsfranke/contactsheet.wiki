@@ -18,7 +18,7 @@ Both modes can have downloads on or off. Switch modes and toggle features in the
 
 Each is a per-gallery toggle under **Settings → Review**:
 
-- **Color flags** — clients tag photos green / red / yellow / blue (e.g. select / reject / maybe / favourite). Flagged photos can be filtered and grouped, and exported as a filename list.
+- **Color flags** — clients tag photos green / red / yellow / blue (e.g. select / reject / maybe / favourite). Flagged photos can be filtered and grouped, and exported as a filename list. Prefer stars? An instance-wide **Rating style** setting (Settings → Gallery Defaults) swaps flags for classic **1–5 star ratings** everywhere — the grid, the lightbox, the filter/group/sort toolbar, and team voting. It's one or the other, never both, and the switch is **non-destructive**: flags and stars are stored separately, so you can flip back without losing either.
 - **Likes** — a per-photo heart; **one like per person** and toggleable (clients can un-like). The heart shows filled only for photos *they* liked.
 - **Comments** — per-photo threaded notes.
 - **Annotations** — clients draw a freehand mark straight on a photo, each carrying a written note; marks are numbered and linked to the comment list. Requires Comments.
@@ -65,7 +65,7 @@ Clicking a photo opens the full-screen viewer:
 Enable **Downloads** in the gallery settings to let clients save photos:
 
 - A **download button** appears on each photo (on hover) and in the lightbox.
-- **Download all** builds a ZIP in the background; the client gets it when it's ready.
+- **Download all** streams a ZIP **on the fly** — the download starts immediately, with a real browser progress bar and no "preparing…" wait.
 - If a filter or a collection is active, the download is scoped to exactly those photos.
 
 Originals are never watermarked; if a **watermark** is configured it's applied to the on-screen previews only. See **[[Branding and Settings]]**.

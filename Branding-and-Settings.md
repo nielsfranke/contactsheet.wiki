@@ -27,6 +27,7 @@ The **Footer** page configures the branding footer shown at the bottom of **ever
 ### Gallery Defaults
 
 - **Mode presets** — the default look & behaviour for newly created **top-level** galleries, one preset per mode (Showcase / Review). Existing galleries aren't affected; sub-galleries inherit their parent instead.
+- **Rating style** — how clients rate photos across the whole instance: **color flags** or **1–5 stars**. One or the other, never both. Switching is **non-destructive** — flags and stars are stored separately and neither is converted or cleared, so you can flip back and forth without losing review work. See **[[Client Review and Feedback]]**.
 - **High-resolution previews** — sharper thumbnails and lightbox images for retina screens (uses more disk/bandwidth; toggling re-renders existing previews in the background).
 - **Lightbox backdrop** — the tone behind the full-screen viewer: **Dimmed**, **Black**, **White**, or **Frosted** (a translucent white). White and Frosted use dark controls. Applies to client galleries and your admin gallery view.
 
@@ -60,8 +61,8 @@ Get a message when something happens in a gallery — a client leaves a **commen
 Beyond the instance-wide settings above, each gallery has its own **Settings** dialog (open it from the gallery's sidebar). Changes **save automatically** as you make them (a subtle "Saving…/Saved" indicator shows progress) — there's no Save button; just close the dialog when you're done. *Applying settings to sub-galleries* and *setting a password* stay explicit buttons. Tabs:
 
 - **General** — title, subtitle, downloads, client uploads (+ optional approval queue), and per-gallery notifications.
-- **Look** — grid & lightbox appearance: layout, preview size/spacing/corners, background brightness, and show filename / EXIF / IPTC. In **Showcase** mode it also has the **opener** (header image, heading font & size).
-- **Review** *(Review mode only)* — client feedback: color flags, likes, team voting, comments, annotations, collections. See **[[Client Review and Feedback]]**.
+- **Look** — grid & lightbox appearance: layout, preview size/spacing/corners, background brightness, and show filename / EXIF / IPTC. In **Showcase** mode it also has the **opener** (header image, heading font & size, and **title position** — a 3×3 picker that anchors the gallery title anywhere over the full-screen hero, from top-left to bottom-right; centered by default).
+- **Review** *(Review mode only)* — client feedback: color flags (or star ratings, per the instance **Rating style**), likes, team voting, comments, annotations, collections. See **[[Client Review and Feedback]]**.
 - **Security** — password, expiry, standalone access, and **watermark**.
 
 ![The per-gallery Settings dialog: pick the client mode and fine-tune each tab](screenshots/10-edit-gallery-dialog.jpg)
