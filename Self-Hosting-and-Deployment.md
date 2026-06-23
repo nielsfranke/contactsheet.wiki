@@ -96,6 +96,7 @@ All are optional — leave them blank to use the setup wizard. Set them in `.env
 | `ACCESS_TOKEN_TTL` | `86400` (24h) | Admin session length for a normal login. |
 | `REMEMBER_TOKEN_TTL` | `2592000` (30d) | Admin session length when "Remember me" is checked. |
 | `REGISTRY` / `TAG` | `ghcr.io/nielsfranke` / `latest` | Image source when pulling pre-built images. |
+| `BACKEND_INTERNAL_URL` | `http://backend:8000` | How the frontend reaches the backend **container-to-container** to render [link previews](#behind-a-reverse-proxy-https). Defaults to the compose service name — only set it if you renamed the backend service. |
 
 Other limits (video size, thumbnail sizes, etc.) have sensible defaults in `backend/app/config.py` and can be overridden via the same `.env` if you build your own image.
 
@@ -132,6 +133,14 @@ Migrations run on start, so an update applies any new schema automatically.
 > docker compose up -d
 > ```
 > (`./data` keeps the database, settings, branding and watermarks.)
+
+> **Upgrading from < 1.2.0 with your own `docker-compose.yml`?** Link previews need the frontend to reach the backend container directly. Recent images default this to `http://backend:8000`, so a standard stack works automatically. Only if you **renamed the backend service** do you need to add it explicitly to the `frontend` service:
+> ```yaml
+>   frontend:
+>     environment:
+>       BACKEND_INTERNAL_URL: "http://<your-backend-service>:8000"
+> ```
+> Then `docker compose up -d frontend`. Test with a fresh share link — chat apps cache the old (empty) preview.
 
 ## Backups
 
