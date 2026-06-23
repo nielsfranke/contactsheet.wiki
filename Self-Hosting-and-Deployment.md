@@ -97,6 +97,9 @@ All are optional — leave them blank to use the setup wizard. Set them in `.env
 | `REMEMBER_TOKEN_TTL` | `2592000` (30d) | Admin session length when "Remember me" is checked. |
 | `REGISTRY` / `TAG` | `ghcr.io/nielsfranke` / `latest` | Image source when pulling pre-built images. |
 | `BACKEND_INTERNAL_URL` | `http://backend:8000` | How the frontend reaches the backend **container-to-container** to render [link previews](#behind-a-reverse-proxy-https). Defaults to the compose service name — only set it if you renamed the backend service. |
+| `ML_SERVICE_URL` | _unset_ | URL of the optional semantic-search sidecar. Set to `http://ml:8001` to enable [content search](#optional-semantic-content-search). Empty = feature off. |
+| `ML_QUANTIZED` | `1` | Sidecar only: INT8 model (smaller/faster on CPU); `0` for full precision. |
+| `ML_THREADS` | `4` | Sidecar only: CPU inference threads. Keep below your core count so indexing yields to serving. |
 
 Other limits (video size, thumbnail sizes, etc.) have sensible defaults in `backend/app/config.py` and can be overridden via the same `.env` if you build your own image.
 
@@ -155,6 +158,32 @@ For a consistent database copy while running, stop the stack first (`docker comp
 ## Resources & health
 
 The compose file sets modest limits (backend ~1 GB / 2 CPU, frontend ~512 MB) and a backend healthcheck on `/api/health`; the frontend waits for the backend to be healthy before starting. Adjust the limits in `docker-compose.yml` for your hardware.
+
+## Optional: semantic content search
+
+Content search lets you find photos by what's *in* them ("car at sunset"), within a gallery or across your whole library. It runs an on-device, multilingual AI model (SigLIP 2) in a **separate, optional `ml` sidecar**.
+
+It's **off by default and opt-in** — the standard stack never starts it, so a normal deploy carries none of its weight, and **it changes nothing for an existing install until you turn it on**. On a low-power host you can simply leave it off: the **All Photos** view still browses your whole library and filters by filename, gallery name, and IPTC keywords without the model.
+
+**Turn it on** — start the extra container alongside your normal stack:
+
+```bash
+docker compose --profile ml up -d
+```
+
+Add to `.env` so the backend can reach it:
+
+```
+ML_SERVICE_URL=http://ml:8001
+```
+
+Then enable it under **Settings → Content Search** (with an accuracy slider and live index progress). If the sidecar isn't running, that page detects it and explains how to start it, instead of offering a toggle that can't work.
+
+**Good to know:**
+
+- **CPU-only — no GPU required.** The model (~a few hundred MB, INT8) downloads once on first use into `./data/ml-cache`. That directory is a regenerable cache, so it does **not** need backing up.
+- **Resources.** Indexing runs in the background on a small, bounded worker pool so it yields to serving. Tune `ML_THREADS` and `ML_QUANTIZED` in `.env` (see the table above); lower `ML_THREADS` on a busy box. Your existing photos are indexed once when you enable it; new uploads index automatically.
+- **Image.** The sidecar ships as `ghcr.io/nielsfranke/contactsheet-ml`; `--profile ml` pulls (or builds) it. It mounts your photos **read-only**.
 
 ---
 
