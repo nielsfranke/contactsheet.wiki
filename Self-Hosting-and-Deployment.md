@@ -110,6 +110,7 @@ Run something like **Nginx Proxy Manager** or Caddy in front of the container:
 - Point a proxy host at your Docker host on the `PORT` you exposed (default `8765`).
 - Enable **WebSockets** (required for live updates) and terminate SSL there (e.g. Let's Encrypt).
 - Set `COOKIE_SECURE=true` in `.env` so the admin cookie is HTTPS-only.
+- **Enable HSTS at the proxy** once HTTPS works, so browsers refuse to ever talk to the site over plain HTTP: add the response header `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`. Set this at the **edge proxy that terminates TLS**, not in the app — ContactSheet also supports plain-HTTP LAN deployments, so the bundled stack deliberately doesn't send HSTS itself. In Nginx Proxy Manager it's the proxy host's **SSL → "HSTS Enabled"** toggle; in Caddy it's on by default for HTTPS sites. (Only add `preload` if you intend to submit the domain to the [HSTS preload list](https://hstspreload.org/) — it's effectively permanent.)
 - Set `TRUSTED_PROXY_HOPS=2` in `.env`. Your proxy is a second hop in front of the bundled nginx, so without this the activity log and rate limiter see your proxy's IP for every visitor instead of the real client. (Leave it at the default `1` if nothing fronts the bundled nginx.)
 - If clients reach galleries on a **different domain** than your admin host, set the **Public base URL** in **Settings → General** so share links use the right origin. See **[[Sharing and Access]]**.
 
