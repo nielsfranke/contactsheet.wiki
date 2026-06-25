@@ -50,6 +50,7 @@ Get a message when something happens in a gallery — a client leaves a **commen
   - **Custom** — paste a raw [Apprise](https://github.com/caronc/apprise/wiki) URL for any of the 100+ other services Apprise supports.
   - Add as many channels as you like; each has an **Enabled** switch and a **Test** button that sends a one-off message so you can confirm it works.
   - Secret fields (tokens, passwords) are hidden after saving — leave them blank to keep the stored value, or type a new one to replace it.
+- **Message** — customise what each notification says: an editable template per event type plus the title, with placeholders like `{author}`, `{count}` and `{gallery}` filled in automatically. Leave a field blank to keep the default wording. A separate **Include gallery link** switch (on by default) appends the public gallery URL to each message — added only when a **Public base URL** is set.
 - **Bundling window** — how often queued events are sent (15–3600 s). Bursts within the window are combined into a single message per gallery, so a client flagging 30 photos doesn't flood your inbox.
 
 ## General

@@ -61,6 +61,7 @@ Inside a gallery:
 - **Filter** — by filename, flag/rating, or comments.
 - **Copy filenames** — export the current (filtered) selection as a filename list to **Copy to clipboard** or **Download** as a file: a plain `.txt` list (paste into Lightroom's Filename filter, Capture One, Photo Mechanic) or a `.csv` review sheet with one row per photo (`filename, rating, flag, likes, comments`). Choose the separator, optionally strip extensions (so `IMG_1234` matches the RAW too), and optionally fold in every photo from nested sub-galleries.
 - **Move a photo** — drag a thumbnail onto a sub-gallery card or a folder in the left tree, or use the tile's **kebab → "Move to gallery…"** picker. Moves show a toast with **Undo**.
+- **Select multiple** — the sidebar **Select** button turns on multi-select (Shift-click for a range, ⌘/Ctrl-A for all). With photos selected you can **rename** them in bulk, **move** or **delete** the selection, or **save it as a collection**. **Batch rename** offers three modes — sequential numbering (e.g. `Wedding-001`), find & replace, or add a prefix/suffix — with a live preview; file extensions are always kept.
 - **Header & cover** — set a **header image** (the strip atop the gallery) and a **cover image** (the thumbnail shown on cards).
 
 ## Nesting & reparenting galleries
