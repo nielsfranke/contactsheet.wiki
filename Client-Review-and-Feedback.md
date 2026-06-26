@@ -70,6 +70,14 @@ Enable **Downloads** in the gallery settings to let clients save photos:
 
 Originals are never watermarked; if a **watermark** is configured it's applied to the on-screen previews only. See **[[Branding and Settings]]**.
 
+## Insights & analytics
+
+See how a shoot is landing. Each gallery's toolbar has an **Insights** button with two tabs — **Analytics** (charts) and **Activity** (the raw event log) — and there's an instance-wide rollup under **Analytics** in the admin sidebar.
+
+- **What you get:** views, downloads, and client engagement (flags, likes, ratings, votes, comments, annotations) over the last **7 / 30 / 90 days**, plus a "busiest galleries" / "top photos" breakdown ranked by engagement.
+- **No extra tracking** — it's a read-only view over activity that's already recorded.
+- **Views** only appear when **activity IP logging** is enabled (Settings → System → General); otherwise the dashboard says so rather than showing a misleading zero. Everything else (downloads, engagement) is always available.
+
 ---
 
 Next: **[[Branding and Settings]]** — make it look like *your* studio.

@@ -146,15 +146,37 @@ Migrations run on start, so an update applies any new schema automatically.
 > ```
 > Then `docker compose up -d frontend`. Test with a fresh share link — chat apps cache the old (empty) preview.
 
+> **Upgrading to 1.3.0 with a host-mounted `nginx.conf`?** The new backup/restore feature moves multi-gigabyte archives, which need a raised request-body limit. The bundled `nginx.conf` already includes it — but if you mount **your own** config, add this block (above the general `location /api/`) or backup download and restore upload will fail:
+> ```nginx
+> location ~ ^/api/admin/settings/(backup|restore) {
+>     client_max_body_size 2g;
+>     proxy_request_buffering off;
+>     proxy_pass http://backend:8000;
+>     proxy_set_header Host $host;
+>     proxy_set_header X-Real-IP $remote_addr;
+>     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+>     proxy_set_header X-Forwarded-Proto $scheme;
+>     proxy_read_timeout 1800s;
+>     proxy_send_timeout 1800s;
+> }
+> ```
+> Pulling the new images alone won't touch a host-mounted file. The schema migration that ships with 1.3.0 applies automatically on start.
+
 ## Backups
 
-Snapshot **both** `./data` and `./uploads`:
+ContactSheet has a built-in **full-instance backup & restore** — the simplest option for most setups.
 
-- `./data/contactsheet.db` — the SQLite database (galleries, settings, comments, etc.)
-- `./data/branding/`, `./data/watermarks/`, `./data/exports/` — logos, watermark images, generated ZIPs
-- `./uploads/` — original photos & videos and generated previews
+**In the app:** go to **Settings → Workspace → Backup & restore**. *Back up now* builds a single archive — the database plus uploads, branding, and watermarks — that you can download; *Restore* uploads one and swaps it into place. Backups run as a background job (like ZIP export), and a full backup can optionally drop the generated previews for a smaller archive (they're rebuilt on restore). The database is captured safely with SQLite's `VACUUM INTO` (never a naive copy of the live WAL file), and a restore keeps a rollback copy and refuses an archive made by a **newer** version.
 
-For a consistent database copy while running, stop the stack first (`docker compose down`) or use SQLite's online backup — the DB runs in WAL mode, so a naive file copy mid-write can miss recent changes. Restoring is just putting both directories back and `docker compose up -d`.
+> **Archives are plaintext.** They contain the admin password hash and the instance secret key, so store them somewhere private. (Built-in encryption is a planned follow-up.)
+
+**Large instances** — restore from the command line instead of the browser (no upload size limit, blessed for big libraries):
+
+```bash
+docker compose exec backend python -m app.restore /data/exports/backups/<archive>.tar
+```
+
+**Manual snapshot (alternative):** you can still just copy the two host directories — `./data` (database, branding, watermarks) and `./uploads` (originals + previews). For a consistent database copy while running, stop the stack first (`docker compose down`), since the DB runs in WAL mode and a naive copy mid-write can miss recent changes. Restoring is putting both directories back and `docker compose up -d`.
 
 ## Resources & health
 
