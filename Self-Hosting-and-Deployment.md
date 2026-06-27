@@ -2,6 +2,8 @@
 
 ContactSheet ships as **Docker Compose** with three services — `backend` (FastAPI), `frontend` (Next.js), and `nginx` (routing + static files). State persists to two host directories: `./data` and `./uploads`.
 
+> **On a Synology NAS?** See **[[Deploying on a Synology NAS]]** for a click-by-click guide using DSM's Container Manager and built-in reverse proxy — no command line.
+
 ## Quick start
 
 ```bash
