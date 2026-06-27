@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Galleries and Organizing]]
+- [[Capture One Plugin]]
 - [[Sharing and Access]]
 - [[Client Review and Feedback]]
 - [[Branding and Settings]]
