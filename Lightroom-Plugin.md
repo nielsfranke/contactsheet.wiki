@@ -42,7 +42,12 @@ For galleries you created with the plain **Export** target, or on the web — th
 2. Run *Library → Plug-in Extras → **Import client picks from a gallery…***
 3. The first time, enter your **Instance URL** and **token**.
 4. **Pick the gallery** from the list and click **Select**.
+
+   ![Choosing the ContactSheet gallery to import picks from](screenshots/lightroom-import-picker.jpg)
+
 5. A summary tells you how many photos were updated (and how many had no match).
+
+   ![Import summary showing how many photos were updated](screenshots/lightroom-import-result.jpg)
 
 Matching ignores the file extension and case, so `IMG_1234.jpg` in ContactSheet matches `IMG_1234.CR3` in your catalog. If the **same base filename** appears on more than one photo — on either side — that photo is skipped rather than guessed, so unique filenames give the cleanest result.
 
