@@ -12,6 +12,12 @@ ContactSheet galleries open in one of two **modes**. You pick a default per gall
 
 Both modes can have downloads on or off. Switch modes and toggle features in the gallery's **Settings** (**Showcase** and **Review** tabs).
 
+### Let clients switch to Review themselves
+
+A Showcase gallery can optionally hand the switch to your clients: enable **"Let clients switch to Review"** in the gallery's Settings, right under the mode choice. The public gallery then shows a **Review photos** button beside the download button — clicking it flips the view into the full Review experience, with whichever feedback tools you enabled under the **Review** tab (which appears for Showcase galleries once the switch is on). **Back to showcase** in the sidebar returns to the polished view.
+
+The client's choice sticks for their browser session and follows them into sub-galleries; the gallery itself stays a Showcase for everyone else. Off by default — and new galleries can start with it via the Showcase mode preset (**Settings → Gallery Defaults**).
+
 ![Review mode: a tools sidebar beside the photo grid, where clients flag, like and comment](screenshots/09-collaboration-review.jpg)
 
 ## Review features
