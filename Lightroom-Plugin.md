@@ -9,6 +9,7 @@ Publish selected photos **straight from Lightroom Classic** into a ContactSheet 
 - **Export to a gallery** from *File → Export*, using Lightroom's normal render pipeline (RAW → JPEG/TIFF, resize, sharpening, watermark — all from your export settings).
 - **Publish Service** — ContactSheet also appears under *Publish Services*. Each published collection maps to a gallery; re-publishing an edited photo replaces it (no duplicates), and removing a photo from the collection deletes it from ContactSheet.
 - **Pick or create a gallery** right in the dialog — a searchable list with a live name filter; create a gallery or sub-gallery (*Showcase* or *Review* mode) without leaving it.
+- **Choose what happens on re-export** — when a filename already exists in the gallery, keep both (rename), replace it in place, or skip it. See below.
 - **Read client picks back** — bring your clients' **color flags** and **star ratings** from ContactSheet into Lightroom as **color labels** and **ratings**. See below.
 - Authenticates with a **personal access token**, so your admin password is never shared.
 
@@ -23,6 +24,16 @@ Publish selected photos **straight from Lightroom Classic** into a ContactSheet 
 3. **Connect:** select photos → *File → Export* → choose **ContactSheet** as the *Export To* target. In the ContactSheet panel, enter your **Instance URL** and **token**, then click **Choose or create gallery…** to set the destination. Then set your File Settings / Image Sizing and **Export**.
 
 You can save that as an Export preset, or add ContactSheet as a **Publish Service** for repeat use.
+
+## Re-exporting the same photos
+
+When you export photos whose filenames already exist in the destination gallery — a second, edited pass, say — the **If a photo exists** option in the ContactSheet export panel decides what happens:
+
+- **Keep both** *(default)* — the new version is uploaded alongside the existing photo, renamed (e.g. `_v2`).
+- **Replace** — the existing photo is overwritten in place. Its client picks, comments and any gallery cover stay attached to it.
+- **Skip** — the existing photo is left untouched and the new render isn't uploaded.
+
+Only files whose names actually collide are affected; everything else uploads normally. This applies to the **Export** path — the Publish Service already avoids duplicates on its own. Requires a ContactSheet server **v1.6.6 or newer**; against an older server the plugin simply adds the photos as before.
 
 ## Reading client picks back into Lightroom
 
