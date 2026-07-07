@@ -115,6 +115,12 @@ Run something like **Nginx Proxy Manager** or Caddy in front of the container:
 - **Enable HSTS at the proxy** once HTTPS works, so browsers refuse to ever talk to the site over plain HTTP: add the response header `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`. Set this at the **edge proxy that terminates TLS**, not in the app — ContactSheet also supports plain-HTTP LAN deployments, so the bundled stack deliberately doesn't send HSTS itself. In Nginx Proxy Manager it's the proxy host's **SSL → "HSTS Enabled"** toggle; in Caddy it's on by default for HTTPS sites. (Only add `preload` if you intend to submit the domain to the [HSTS preload list](https://hstspreload.org/) — it's effectively permanent.)
 - Set `TRUSTED_PROXY_HOPS=2` in `.env`. Your proxy is a second hop in front of the bundled nginx, so without this the activity log and rate limiter see your proxy's IP for every visitor instead of the real client. (Leave it at the default `1` if nothing fronts the bundled nginx.)
 - If clients reach galleries on a **different domain** than your admin host, set the **Public base URL** in **Settings → General** so share links use the right origin. See **[[Sharing and Access]]**.
+- **Allow large uploads at your proxy.** ContactSheet accepts Photoshop `.psd`/`.psb` and TIFF files up to **8 GB** (configurable via `MAX_DOCUMENT_BYTES`; regular photos stay at 300 MB). The bundled nginx already permits this, but a reverse proxy in front will reject the upload first unless you raise **its** body-size limit too:
+  - **Caddy** — no default request-body limit, so usually nothing to do. Only if you explicitly set `request_body { max_size … }` for the site, raise it (e.g. `max_size 8GB`).
+  - **Nginx Proxy Manager** — open the proxy host → **Advanced** tab → add `client_max_body_size 8g;`.
+  - **plain nginx** — `client_max_body_size 8g;` in the site's `server`/`location` block.
+
+  Multi-gigabyte uploads also need generous timeouts; the bundled nginx already uses 1800s, so match that at the edge if your proxy has a short default.
 
 ## Updating
 
@@ -163,6 +169,12 @@ Migrations run on start, so an update applies any new schema automatically.
 > }
 > ```
 > Pulling the new images alone won't touch a host-mounted file. The schema migration that ships with 1.3.0 applies automatically on start.
+
+> **Upgrading to 1.6.8 with a host-mounted `nginx.conf`?** The PSD/PSB/TIFF upload limit rose to 8 GB. The bundled `nginx.conf` now sets `client_max_body_size 8g` on the image-upload route — but if you mount **your own** config, raise that limit there yourself. **Gotcha:** a single-file bind mount is pinned to the file's *inode*, so editing the file on disk (or a `git pull` that rewrites it) is **not** picked up by a reload — recreate the container to rebind it:
+> ```bash
+> docker compose up -d --force-recreate nginx
+> ```
+> Also make sure any reverse proxy in front (Caddy / Nginx Proxy Manager / nginx) allows ≥ 8 GB — see [Behind a reverse proxy](#behind-a-reverse-proxy-https) above. No schema migration in 1.6.8.
 
 ## Backups
 
