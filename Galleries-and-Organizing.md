@@ -91,7 +91,7 @@ Inside a gallery:
 - **From your computer** — drag a file onto the drop zone in the *Edit header image* / *Cover image* dialog, or click to pick one. Up to **100 MB**, so a full-resolution developed JPEG can go in directly without shrinking it first; it's re-encoded to a bounded 3840 px JPEG on save, so it costs almost nothing on disk. (Behind a reverse proxy, that route needs a ≥ 100 MB body limit — see **[[Self-Hosting and Deployment]]**.)
 - **From a photo already in the gallery** — use the photo's **"Set as header/cover"** action, or the cover dialog's **"choose a photo from this gallery"** grid. The drop zone is for files from your computer; dragging a gallery photo onto it just tells you to use those actions instead.
 - **Focus point** — click the header image to place the red focus dot, so the important part stays in frame when the banner is cropped.
-- **No header set?** You can have ContactSheet fill one in automatically from the gallery's own photos — off by default, see **[[Branding and Settings]]**.
+- **No header set?** You can have ContactSheet fill one in automatically from the gallery's own photos — off by default, see **[[Branding and Settings]]**. With it on, the gallery detail page shows the same banner your client sees, badged **"Auto-picked"**, so you can tell at a glance whether the automatic pick landed well. Setting one by hand overrides it.
 
 ## Nesting & reparenting galleries
 

@@ -22,6 +22,8 @@ The **Footer** page configures the branding footer shown at the bottom of **ever
 
 ![The branding footer at the bottom of a client gallery: website and accent-coloured contact icons](screenshots/11-branding-footer.jpg)
 
+Below it sits a small **legal strip** — *Imprint · Privacy · Source · Support* — which is a separate thing: it appears on every public page (galleries, plus the login and first-run setup screens) and is **not** governed by the branding-footer toggle. What it contains is configured under **General → Legal pages**, below.
+
 ## Client galleries
 
 ### Gallery Defaults
@@ -63,6 +65,18 @@ Get a message when something happens in a gallery — a client leaves a **commen
 ## General
 
 - **Public base URL** — the origin used to build client share links when galleries are reached through a reverse proxy on a different domain. See **[[Sharing and Access]]**.
+
+### Legal pages
+
+Two free-text fields — **Imprint** and **Privacy policy** — publish `/impressum` and `/privacy` and link them from the legal strip at the bottom of every client gallery. Useful if you're in a jurisdiction that requires an imprint (Germany's *Impressumspflicht*, for one).
+
+- **Leave a field empty** and its link disappears and the page 404s. Nothing is published until you write it.
+- The text is rendered as **plain text with your line breaks preserved** — never as HTML, so nothing you paste can execute in a client's browser.
+
+### Source and support links
+
+- **Source** — every public gallery carries a **Source** link. ContactSheet is AGPL-licensed, which obliges you to offer the running source to the people who use it over the network — your clients — so this link **can't be switched off**. If you run a modified build, point **Source code URL** at your own repository so it offers the version actually running.
+- **Support** — an optional link to the ContactSheet project's donation page in the same strip. It's **on for new installations and stays off for existing ones**, so upgrading never adds a donation link to galleries you've already delivered. Toggle it here.
 
 ## Per-gallery settings
 

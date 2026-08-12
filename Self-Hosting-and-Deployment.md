@@ -30,8 +30,8 @@ docker compose up -d
 
 | Image | Tags |
 |---|---|
-| `ghcr.io/nielsfranke/contactsheet-backend` | `latest`, plus a tag per release (e.g. `1.8.1`) |
-| `ghcr.io/nielsfranke/contactsheet-frontend` | `latest`, plus a tag per release (e.g. `1.8.1`) |
+| `ghcr.io/nielsfranke/contactsheet-backend` | `latest`, plus a tag per release (e.g. `1.9.3`) |
+| `ghcr.io/nielsfranke/contactsheet-frontend` | `latest`, plus a tag per release (e.g. `1.9.3`) |
 
 Pin a release or point at a different registry via `.env` — e.g. `TAG=1.8.1`, or `REGISTRY=ghcr.io/<user>` once mirrored to another host. The `nginx` service uses the stock upstream image.
 
@@ -94,7 +94,7 @@ All are optional — leave them blank to use the setup wizard. Set them in `.env
 | `ADMIN_PASSWORD` | _wizard_ | Admin password; if unset you create it on first run in the browser. |
 | `PORT` | `8765` | Host port nginx is exposed on. |
 | `COOKIE_SECURE` | `false` | Set `true` when served over HTTPS so the auth cookie is marked Secure. |
-| `TRUSTED_PROXY_HOPS` | `1` | Number of trusted reverse proxies in front of the app. `1` = the bundled nginx only. Set `2` when an **extra** proxy fronts the stack (e.g. Nginx Proxy Manager / Caddy → bundled nginx) so rate limiting and the activity log see the real client IP, not the proxy's. |
+| `TRUSTED_PROXY_HOPS` | `1` | Number of trusted reverse proxies in front of the app. `1` = the bundled nginx only. Set `2` when an **extra** proxy fronts the stack (e.g. Nginx Proxy Manager / Caddy → bundled nginx) so rate limiting and the activity log see the real client IP, not the proxy's. Set `0` if the app is directly exposed with no proxy at all — forwarded headers are then ignored entirely, so a spoofed `X-Forwarded-For` can't slip past rate limiting. |
 | `ACCESS_TOKEN_TTL` | `86400` (24h) | Admin session length for a normal login. |
 | `REMEMBER_TOKEN_TTL` | `2592000` (30d) | Admin session length when "Remember me" is checked. |
 | `REGISTRY` / `TAG` | `ghcr.io/nielsfranke` / `latest` | Image source when pulling pre-built images. |
@@ -196,6 +196,18 @@ Migrations run on start, so an update applies any new schema automatically.
 > docker compose up -d --force-recreate nginx
 > ```
 > If a reverse proxy fronts the stack, raise its body-size limit to ≥ 100 MB on those paths too. Everything else in 1.7.0 (per-mode sub-gallery templates, migration 0045) applies automatically on start.
+
+> **Upgrading to 1.9.0 — a new link appears on your client galleries.** Every public gallery now carries a small legal strip with a **Source** link (the AGPL obligation to offer the running source to the people using it — see **[[Branding and Settings]]**). It can't be switched off; if you run a modified build, point **Settings → General → Source code URL** at your own repository. The optional **Support** link next to it stays **off** on upgraded instances. Migration 0047 applies automatically; no config change.
+
+> **Upgrading to 1.9.2 with a host-mounted `nginx.conf`?** Two fixes in that release live in `nginx.conf`, so pulling images alone won't deliver them:
+> - the static `/uploads/` and `/branding/` locations were silently dropping the `X-Frame-Options` and `Referrer-Policy` security headers (nginx header inheritance is all-or-nothing, so each location must repeat the full set), and
+> - the auth rate-limit zone was far too tight behind a fronting proxy, where every visitor collapses into one bucket — a handful of clients entering a gallery password together got bare 503s.
+>
+> Take the new file from the repo and recreate the container (a single-file bind mount is pinned to the inode, so an edit alone isn't picked up):
+> ```bash
+> docker compose up -d --force-recreate nginx
+> ```
+> Also in 1.9.2: `TRUSTED_PROXY_HOPS=0` is honoured again, so if you run the app **directly exposed** with no proxy, set it — forwarded headers are now trusted only when a proxy is actually declared. The default (`1`, the bundled nginx) and the shipped Compose setup are unaffected.
 
 ## Backups
 
