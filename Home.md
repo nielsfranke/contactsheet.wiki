@@ -7,6 +7,7 @@ This wiki is the user guide for photographers running the app. For architecture 
 ## Guides
 
 - **[[Galleries and Organizing]]** — create galleries, nest them, upload photos & video, reorder and move things around.
+- **[[Lightroom Plugin]]** — export or publish straight from Lightroom Classic, and read client picks back into your catalog.
 - **[[Capture One Plugin]]** — publish straight from Capture One (macOS) into a gallery, with editable export recipes.
 - **[[Sharing and Access]]** — share links, custom URLs, passwords, expiry, and reverse-proxy domains.
 - **[[Client Review and Feedback]]** — Showcase vs Review modes, flags/likes/comments, annotations, collections, client uploads (with optional approval), live updates, downloads.

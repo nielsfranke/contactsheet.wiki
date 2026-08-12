@@ -207,6 +207,13 @@ So the internet can reach your NAS, forward these ports **to your NAS** in your 
 If your certificate isn't picked up automatically, go to **Control Panel** → **Security** →
 **Certificate** → **Settings** and assign the `gallery.yourstudio.com` certificate to this hostname.
 
+> **Uploading very large single files?** Ordinary photo uploads need nothing extra — a big folder is
+> split into parts automatically. But single multi-gigabyte files (Photoshop `.psd`/`.psb`, layered
+> TIFF) and gallery header images up to 100 MB pass through DSM's reverse proxy, which may reject
+> them with a *413* before they ever reach the app. If that happens, upload those files over the
+> local address (`http://<nas-ip>:8765`) instead, or raise the body-size limit in DSM's proxy
+> configuration. Everyday delivery work is unaffected.
+
 ### Step 6 — Tell the app it's behind a proxy (recommended)
 
 Because Synology's reverse proxy now sits in front of the app, add one setting so it records the

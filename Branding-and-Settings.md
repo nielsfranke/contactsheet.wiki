@@ -26,10 +26,17 @@ The **Footer** page configures the branding footer shown at the bottom of **ever
 
 ### Gallery Defaults
 
-- **Mode presets** — the default look & behaviour for newly created **top-level** galleries, one preset per mode (Showcase / Review). Existing galleries aren't affected; sub-galleries inherit their parent instead.
-- **Rating style** — how clients rate photos across the whole instance: **color flags** or **1–5 stars**. One or the other, never both. Switching is **non-destructive** — flags and stars are stored separately and neither is converted or cleared, so you can flip back and forth without losing review work. See **[[Client Review and Feedback]]**.
+- **Mode presets** — the default look & behaviour for newly created **top-level** galleries, one preset per mode (Showcase / Review). Existing galleries aren't affected; sub-galleries start from their parent instead — or from the parent folder's own **sub-gallery template**, see **[[Galleries and Organizing]]**.
+- **Rating style** — how clients rate photos across the whole instance: **Color flags**, **Stars 1–5**, or **Both** side by side (Lightroom-style — flags for select/reject, stars for grading). Switching is **non-destructive** — flags and stars are stored separately and neither is converted or cleared, so you can flip between the three without losing review work. See **[[Client Review and Feedback]]**.
+
+#### Viewing
+
+Applies to every gallery, for clients and your admin grid alike.
+
 - **High-resolution previews** — sharper thumbnails and lightbox images for retina screens (uses more disk/bandwidth; toggling re-renders existing previews in the background).
+- **Auto-fill gallery header** *(off by default)* — when a gallery has no header image set by hand, use one of its own photos for the opener automatically, so galleries look finished without extra work. The pick is **stable** per gallery (it won't change between visits or churn link previews), deliberately differs from the cover so the banner and the card aren't the same shot, and respects watermarks. A header you set by hand always wins.
 - **Lightbox backdrop** — the tone behind the full-screen viewer: **Dimmed**, **Black**, **White**, or **Frosted** (a translucent white). White and Frosted use dark controls. Applies to client galleries and your admin gallery view.
+- **Zoom control** and **Maximum zoom** — the desktop zoom slider in the photo viewer (Review galleries and your admin gallery view; never Showcase). Switch it off entirely, or cap it at **200 % / 300 % / 400 %** of the fitted photo, or at the photo's **Original size** (its real 1:1 pixels). Pinch-zoom on phones and tablets is unaffected. See **[[Client Review and Feedback]]**.
 
 ## Workspace (just for you)
 
@@ -61,7 +68,7 @@ Get a message when something happens in a gallery — a client leaves a **commen
 
 Beyond the instance-wide settings above, each gallery has its own **Settings** dialog (open it from the gallery's sidebar). Changes **save automatically** as you make them (a subtle "Saving…/Saved" indicator shows progress) — there's no Save button; just close the dialog when you're done. *Applying settings to sub-galleries* and *setting a password* stay explicit buttons. Tabs:
 
-- **General** — title, subtitle, downloads, client uploads (+ optional approval queue), and per-gallery notifications.
+- **General** — title, subtitle, downloads, client uploads (+ optional approval queue), per-gallery notifications, and **Sub-gallery defaults** (a Showcase and a Review template for new children — see **[[Galleries and Organizing]]**).
 - **Look** — grid & lightbox appearance: layout, preview size/spacing/corners, background brightness, and show filename / EXIF / IPTC. In **Showcase** mode it also has the **opener** (header image, heading font & size, and **title position** — a 3×3 picker that anchors the gallery title anywhere over the full-screen hero, from top-left to bottom-right; centered by default).
 - **Review** *(Review mode only)* — client feedback: color flags (or star ratings, per the instance **Rating style**), likes, team voting, comments, annotations, collections. See **[[Client Review and Feedback]]**.
 - **Security** — password, expiry, standalone access, and **watermark**.

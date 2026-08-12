@@ -30,10 +30,10 @@ docker compose up -d
 
 | Image | Tags |
 |---|---|
-| `ghcr.io/nielsfranke/contactsheet-backend` | `latest`, `1.0.6` |
-| `ghcr.io/nielsfranke/contactsheet-frontend` | `latest`, `1.0.6` |
+| `ghcr.io/nielsfranke/contactsheet-backend` | `latest`, plus a tag per release (e.g. `1.8.1`) |
+| `ghcr.io/nielsfranke/contactsheet-frontend` | `latest`, plus a tag per release (e.g. `1.8.1`) |
 
-Pin a release or point at a different registry via `.env` — e.g. `TAG=1.0.6`, or `REGISTRY=ghcr.io/<user>` once mirrored to another host. The `nginx` service uses the stock upstream image.
+Pin a release or point at a different registry via `.env` — e.g. `TAG=1.8.1`, or `REGISTRY=ghcr.io/<user>` once mirrored to another host. The `nginx` service uses the stock upstream image.
 
 ## Storage layout
 
@@ -103,7 +103,18 @@ All are optional — leave them blank to use the setup wizard. Set them in `.env
 | `ML_QUANTIZED` | `1` | Sidecar only: INT8 model (smaller/faster on CPU); `0` for full precision. |
 | `ML_THREADS` | `4` | Sidecar only: CPU inference threads. Keep below your core count so indexing yields to serving. |
 
-Other limits (video size, thumbnail sizes, etc.) have sensible defaults in `backend/app/config.py` and can be overridden via the same `.env` if you build your own image.
+### Tuning limits
+
+These have sensible defaults and only need touching on unusual hardware or workloads:
+
+| Variable | Default | Description |
+|---|---|---|
+| `MAX_UPLOAD_BYTES` | `314572800` (300 MB) | Per-file ceiling for regular photos (JPEG/PNG/WebP/RAW). |
+| `MAX_DOCUMENT_BYTES` | `8589934592` (8 GB) | Per-file ceiling for Photoshop `.psd`/`.psb` and TIFF working files. Your proxy must allow at least this too — see below. |
+| `MAX_IMAGE_PIXELS` | `250000000` (250 MP) | Resolution ceiling per photo; also the decompression-bomb guard. Covers 150 MP medium format and big panorama stitches. **Lower it** on a memory-constrained host (decoding costs roughly width × height × 3 bytes per worker). Public client uploads keep their own, much stricter cap regardless. |
+| `DB_POOL_SIZE` / `DB_MAX_OVERFLOW` | `20` / `40` | Database connection pool. Sized for upload bursts; raise only if you see `QueuePool limit … reached` in the logs. |
+
+Everything else (video size, thumbnail sizes, worker counts) has defaults in `backend/app/config.py` and can be overridden via the same `.env`.
 
 ## Behind a reverse proxy (HTTPS)
 
@@ -121,6 +132,10 @@ Run something like **Nginx Proxy Manager** or Caddy in front of the container:
   - **plain nginx** — `client_max_body_size 8g;` in the site's `server`/`location` block.
 
   Multi-gigabyte uploads also need generous timeouts; the bundled nginx already uses 1800s, so match that at the edge if your proxy has a short default.
+
+  **Header, cover, watermark and logo uploads** are a separate route with its own limit — **100 MB**, so a full-resolution developed JPEG can be dropped in as a gallery header without shrinking it first. The bundled nginx allows `110m` there; if a proxy fronts the stack, make sure it permits at least 100 MB on `/api/galleries/*/header-image`, `/cover-image`, `/watermark` and `/api/admin/settings/logo` too (in Nginx Proxy Manager the same **Advanced** box covers it).
+
+  **Normal photo uploads need nothing special.** A large drag-and-drop batch is split client-side into byte-bounded parts that upload sequentially, so even a multi-GB folder of ordinary JPEGs stays well under any realistic proxy limit. The big numbers above matter only for single huge files (PSD/PSB/TIFF) and for backup/restore archives.
 
 ## Updating
 
@@ -175,6 +190,12 @@ Migrations run on start, so an update applies any new schema automatically.
 > docker compose up -d --force-recreate nginx
 > ```
 > Also make sure any reverse proxy in front (Caddy / Nginx Proxy Manager / nginx) allows ≥ 8 GB — see [Behind a reverse proxy](#behind-a-reverse-proxy-https) above. No schema migration in 1.6.8.
+
+> **Upgrading to 1.7.0 with a host-mounted `nginx.conf`?** Gallery **header and cover** uploads went from ~10 MB to **100 MB**. The bundled `nginx.conf` now sets `client_max_body_size 110m` on the header/cover/watermark/logo route — but a host-mounted config isn't touched by pulling new images, and a single-file bind mount is pinned to the file's inode, so editing it (or a `git pull` that rewrites it) needs a container recreate:
+> ```bash
+> docker compose up -d --force-recreate nginx
+> ```
+> If a reverse proxy fronts the stack, raise its body-size limit to ≥ 100 MB on those paths too. Everything else in 1.7.0 (per-mode sub-gallery templates, migration 0045) applies automatically on start.
 
 ## Backups
 

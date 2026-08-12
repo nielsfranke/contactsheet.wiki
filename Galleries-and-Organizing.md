@@ -16,7 +16,15 @@ Everything else (look, downloads, passwords, watermarks…) is configured afterw
 
 ### Sub-galleries
 
-Inside a gallery's admin view, use the **Sub-Galleries** section to create a child gallery. A new sub-gallery **inherits its parent's settings** (mode, look, behaviour), so a multi-part delivery stays consistent. New top-level galleries instead start from your **mode presets** (Settings → Gallery Defaults).
+Inside a gallery's admin view, use the **Sub-Galleries** section to create a child gallery. A new sub-gallery **inherits its parent's look & behaviour**, so a multi-part delivery stays consistent. New top-level galleries instead start from your **mode presets** (Settings → Gallery Defaults).
+
+#### Sub-gallery templates (per mode)
+
+A folder can carry its own template for each mode — set them under the folder's **Settings → General → "Sub-gallery defaults"**. New sub-galleries created inside it start from the template that matches **their** mode, so one customer folder can mix Review sub-galleries ("Work in progress") and Showcase sub-galleries ("Final delivery") without styling each one by hand.
+
+- Templates are **inherited down the whole tree**, so a template set on the customer folder also applies inside its sub-folders.
+- Create a sub-gallery in a **different mode than its parent** and it starts from the standard preset for that mode (or the folder's own template for it) — not from the parent's wrong-mode look.
+- **"Apply to all sub-galleries"** (the footer button in gallery settings) pushes the current look & behaviour to **every nested level**, not just the direct children. It deliberately **does not change any sub-gallery's mode**, so a folder can keep mixed Review and Showcase children.
 
 ## The gallery library
 
@@ -41,15 +49,29 @@ Open a gallery and **drag files onto the upload zone**, or click **Upload**. Pro
 **Photos** — JPEG, PNG, WebP, **TIFF**, **PSD**, and **camera RAW** (CR2, CR3, NEF, ARW, RAF, ORF, RW2, DNG, and more) are all accepted. Your original files are stored and downloaded untouched; the gallery, lightbox, and ZIP exports use fast JPEG previews generated on upload. A few deliberate limits keep the app lean on a modest self-hosted box:
 
 - **RAW** is previewed from the **camera's embedded JPEG** — no slow demosaic and no heavyweight RAW engine baked into the image. Modern cameras embed a full-resolution preview; some older compacts embed only a small one, so their preview is lower-res. The original RAW always downloads in full.
-- **PSD** shows its flattened composite — save with *Maximize Compatibility* in Photoshop so a preview is embedded; layers aren't read. **PSB** (Photoshop large-document) isn't supported.
-- The default per-file upload limit is **300 MB** (configurable). Unrecognized files are rejected with a clear message.
+- **PSD** shows its flattened composite — save with *Maximize Compatibility* in Photoshop so a preview is embedded; layers aren't read. **PSB** (Photoshop large-document) uploads too; its preview comes from the small thumbnail embedded in the file header, so the tile is lower-res, and PSB files are skipped by content search.
+- **Size limits:** **300 MB** per regular photo, and **8 GB** for Photoshop `.psd`/`.psb` and TIFF working files. Both are configurable — but a reverse proxy in front of the app must allow the same, see **[[Self-Hosting and Deployment]]**. Unrecognized files are rejected with a clear message.
+- **Resolution limit:** up to **250 megapixels** per photo — enough for high-end medium format (Phase One 150 MP, GFX 100) and large panorama stitches. Larger files are rejected instead of producing a broken thumbnail.
+- **Colour is managed.** Previews are converted to sRGB and tagged, so wide-gamut originals (Adobe RGB, ProPhoto, Display-P3) display with correct, saturated colour instead of looking washed out. Your originals are never altered.
 - **Content search**, when enabled, indexes these formats too — for RAW it uses the same embedded preview.
+
+**Large folders** upload fine. A big drag-and-drop batch (hundreds of files, many GB) is automatically split into byte-bounded parts that upload one after another, so it stays under any realistic proxy limit — no proxy reconfiguration needed. Photos appear in waves as each part completes, and if a later part fails the earlier ones are kept: the toast tells you how many landed so you can retry only the rest.
 
 **Video** is supported with **no transcoding** — files are stored and streamed as-is:
 
 - Accepted: **MP4, MOV, WebM**, up to **2 GB**.
 - Browsers play H.264/VP9 natively. **H.265/HEVC and ProRes will upload but may not play in-browser** (a limitation of not transcoding).
 - Video tiles show a play badge; the grid uses the first frame as a poster.
+
+### Duplicate filenames
+
+Upload a file whose name already exists in that gallery and ContactSheet asks how to proceed instead of silently adding a second copy. Choose once for the whole batch, or expand the list and decide per file:
+
+- **Replace** — overwrite the existing photo in place. Its comments, ratings, flags, likes, collection membership and position are kept, and a gallery cover pinned to that photo **follows the new version** automatically. (The gallery *header* is a frozen copy and stays manual.)
+- **Keep both** — the new file is uploaded alongside, renamed `_v2` / `_v3`.
+- **Skip** — don't upload those files.
+
+Third-party clients that upload via an API token (the Lightroom and Capture One plugins) are unaffected — they keep appending as before.
 
 ## Organizing photos
 
@@ -62,7 +84,14 @@ Inside a gallery:
 - **Copy filenames** — export the current (filtered) selection as a filename list to **Copy to clipboard** or **Download** as a file: a plain `.txt` list (paste into Lightroom's Filename filter, Capture One, Photo Mechanic) or a `.csv` review sheet with one row per photo (`filename, rating, flag, likes, comments`). Choose the separator, optionally strip extensions (so `IMG_1234` matches the RAW too), and optionally fold in every photo from nested sub-galleries.
 - **Move a photo** — drag a thumbnail onto a sub-gallery card or a folder in the left tree, or use the tile's **kebab → "Move to gallery…"** picker. Moves show a toast with **Undo**.
 - **Select multiple** — the sidebar **Select** button turns on multi-select (Shift-click for a range, ⌘/Ctrl-A for all). With photos selected you can **rename** them in bulk, **move** or **delete** the selection, or **save it as a collection**. **Batch rename** offers three modes — sequential numbering (e.g. `Wedding-001`), find & replace, or add a prefix/suffix — with a live preview; file extensions are always kept.
-- **Header & cover** — set a **header image** (the strip atop the gallery) and a **cover image** (the thumbnail shown on cards).
+- **Header & cover** — set a **header image** (the opener atop the gallery) and a **cover image** (the thumbnail shown on cards). See below.
+
+### Header & cover images
+
+- **From your computer** — drag a file onto the drop zone in the *Edit header image* / *Cover image* dialog, or click to pick one. Up to **100 MB**, so a full-resolution developed JPEG can go in directly without shrinking it first; it's re-encoded to a bounded 3840 px JPEG on save, so it costs almost nothing on disk. (Behind a reverse proxy, that route needs a ≥ 100 MB body limit — see **[[Self-Hosting and Deployment]]**.)
+- **From a photo already in the gallery** — use the photo's **"Set as header/cover"** action, or the cover dialog's **"choose a photo from this gallery"** grid. The drop zone is for files from your computer; dragging a gallery photo onto it just tells you to use those actions instead.
+- **Focus point** — click the header image to place the red focus dot, so the important part stays in frame when the banner is cropped.
+- **No header set?** You can have ContactSheet fill one in automatically from the gallery's own photos — off by default, see **[[Branding and Settings]]**.
 
 ## Nesting & reparenting galleries
 
