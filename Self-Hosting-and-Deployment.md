@@ -30,10 +30,10 @@ docker compose up -d
 
 | Image | Tags |
 |---|---|
-| `ghcr.io/nielsfranke/contactsheet-backend` | `latest`, plus a tag per release (e.g. `1.9.3`) |
-| `ghcr.io/nielsfranke/contactsheet-frontend` | `latest`, plus a tag per release (e.g. `1.9.3`) |
+| `ghcr.io/nielsfranke/contactsheet-backend` | `latest`, plus a tag per release (e.g. `1.14.0`) |
+| `ghcr.io/nielsfranke/contactsheet-frontend` | `latest`, plus a tag per release (e.g. `1.14.0`) |
 
-Pin a release or point at a different registry via `.env` — e.g. `TAG=1.8.1`, or `REGISTRY=ghcr.io/<user>` once mirrored to another host. The `nginx` service uses the stock upstream image.
+Pin a release or point at a different registry via `.env` — e.g. `TAG=1.13.1`, or `REGISTRY=ghcr.io/<user>` once mirrored to another host. The `nginx` service uses the stock upstream image (pinned to a minor version, `nginx:1.27-alpine`).
 
 ## Storage layout
 
@@ -41,7 +41,7 @@ Data is split across **two directories** so you can back them up — or place th
 
 | Directory | Contents |
 |---|---|
-| `./data` | SQLite database, settings, branding & watermark assets, generated ZIP exports |
+| `./data` | SQLite database, settings, branding & watermark assets, generated ZIP exports and backups, plus the temporary spool for incoming uploads (`exports/.tmp`) |
 | `./uploads` | the photos & videos (plus generated thumbnails / watermark cache) |
 
 ```yaml
@@ -64,7 +64,7 @@ services:
     restart: unless-stopped
 
   nginx:
-    image: nginx:alpine
+    image: nginx:1.27-alpine
     ports: ["${PORT:-8765}:80"]
     volumes:
       - ./uploads:/data/uploads:ro
@@ -76,10 +76,14 @@ services:
 - **nginx** is the only published port; it routes `/api` to the backend, serves `/uploads` and `/branding` straight from disk, and streams large uploads. Everything else goes to the frontend.
 - **No database server** — SQLite lives in the `./data` directory.
 - `DB_URL`/`UPLOAD_DIR` aren't listed because they already default to `/data/...` inside the container.
+- **Uploads are spooled on the data volume**, not in the container's `/tmp`: request bodies are buffered in `./data/exports/.tmp` before processing, so a multi-GB PSB can't fill a small container filesystem. Leave room for the largest upload you expect on the `./data` disk.
+- The shipped compose file also rotates every container's logs (3 × 10 MB) and sets memory ceilings, see [Resources & health](#resources--health).
 
 ### Permissions
 
 The API serves as a non-root user (**UID 1001**). The backend starts as root only to fix ownership of the `/data` + `/data/uploads` mount points, then drops to UID 1001 — so even a bind mount pointed at an **existing** directory on another disk (e.g. `/mnt/Media/ContactSheet`) becomes writable automatically; no manual `chown` needed.
+
+On the same start it also **restores missing write permissions**: some NAS systems (seen on UGREEN UGOS) re-apply share permissions on every boot and strip the write bit from the upload folder — even the owner's — so uploads failed with `Permission denied`. The backend puts owner-write back on the data folders and on anything under `uploads` it owns but can't write, and logs how many paths it repaired (`Restored owner write permission on N path(s)…`). A periodic permission-fix script isn't needed, so the disks can spin down.
 
 The only exception is if you pin a non-root user yourself (a `user:` override in `docker-compose.yml`): then the self-fix is skipped and you must make the directory writable by that UID, e.g. `sudo chown -R 1001:1001 /mnt/Media/ContactSheet` or `setfacl -R -m u:1001:rwx /mnt/Media/ContactSheet`.
 
@@ -93,7 +97,7 @@ All are optional — leave them blank to use the setup wizard. Set them in `.env
 | `ADMIN_USERNAME` | `admin` | Admin login username (or chosen in the wizard). |
 | `ADMIN_PASSWORD` | _wizard_ | Admin password; if unset you create it on first run in the browser. |
 | `PORT` | `8765` | Host port nginx is exposed on. |
-| `COOKIE_SECURE` | `false` | Set `true` when served over HTTPS so the auth cookie is marked Secure. |
+| `COOKIE_SECURE` | `false` | Forces the admin cookie to be flagged Secure. Usually unnecessary: the cookie is flagged Secure automatically whenever the request arrives over HTTPS (your proxy's `X-Forwarded-Proto`). |
 | `TRUSTED_PROXY_HOPS` | `1` | Number of trusted reverse proxies in front of the app. `1` = the bundled nginx only. Set `2` when an **extra** proxy fronts the stack (e.g. Nginx Proxy Manager / Caddy → bundled nginx) so rate limiting and the activity log see the real client IP, not the proxy's. Set `0` if the app is directly exposed with no proxy at all — forwarded headers are then ignored entirely, so a spoofed `X-Forwarded-For` can't slip past rate limiting. |
 | `ACCESS_TOKEN_TTL` | `86400` (24h) | Admin session length for a normal login. |
 | `REMEMBER_TOKEN_TTL` | `2592000` (30d) | Admin session length when "Remember me" is checked. |
@@ -112,7 +116,12 @@ These have sensible defaults and only need touching on unusual hardware or workl
 | `MAX_UPLOAD_BYTES` | `314572800` (300 MB) | Per-file ceiling for regular photos (JPEG/PNG/WebP/RAW). |
 | `MAX_DOCUMENT_BYTES` | `8589934592` (8 GB) | Per-file ceiling for Photoshop `.psd`/`.psb` and TIFF working files. Your proxy must allow at least this too — see below. |
 | `MAX_IMAGE_PIXELS` | `250000000` (250 MP) | Resolution ceiling per photo; also the decompression-bomb guard. Covers 150 MP medium format and big panorama stitches. **Lower it** on a memory-constrained host (decoding costs roughly width × height × 3 bytes per worker). Public client uploads keep their own, much stricter cap regardless. |
+| `CLIENT_UPLOAD_MAX_FILE_BYTES` | `26214400` (25 MB) | Per-file ceiling for **client** (guest) uploads. Lifted per gallery by *Allow large files*. |
+| `CLIENT_UPLOAD_MAX_TOTAL_BYTES` | `262144000` (250 MB) | Per-request total for client uploads (the browser splits bigger selections). Dropped by *Allow large files*. |
+| `CLIENT_UPLOAD_MAX_PIXELS` | `50000000` (50 MP) | Resolution ceiling for client uploads. *Allow large files* raises it to `MAX_IMAGE_PIXELS`. |
+| `CLIENT_UPLOAD_MIN_FREE_BYTES` | `5368709120` (5 GB) | Free space every client upload must leave on the data and media volumes; otherwise it's refused ("out of storage space") before being written, so visitors can never fill the disk the database lives on. |
 | `DB_POOL_SIZE` / `DB_MAX_OVERFLOW` | `20` / `40` | Database connection pool. Sized for upload bursts; raise only if you see `QueuePool limit … reached` in the logs. |
+| `BACKEND_MEMORY_LIMIT` / `FRONTEND_MEMORY_LIMIT` / `NGINX_MEMORY_LIMIT` / `ML_MEMORY_LIMIT` | `6g` / `1g` / `512m` / `4g` | Per-container memory ceilings in the shipped `docker-compose.yml`. Raise the backend's for very large PSB/TIFF working files; lower them on a small box. |
 
 Everything else (video size, thumbnail sizes, worker counts) has defaults in `backend/app/config.py` and can be overridden via the same `.env`.
 
@@ -122,7 +131,7 @@ Run something like **Nginx Proxy Manager** or Caddy in front of the container:
 
 - Point a proxy host at your Docker host on the `PORT` you exposed (default `8765`).
 - Enable **WebSockets** (required for live updates) and terminate SSL there (e.g. Let's Encrypt).
-- Set `COOKIE_SECURE=true` in `.env` so the admin cookie is HTTPS-only.
+- Make sure the proxy sends `X-Forwarded-Proto` (Nginx Proxy Manager and Caddy do by default): the admin cookie is then flagged Secure automatically. `COOKIE_SECURE=true` in `.env` forces it regardless.
 - **Enable HSTS at the proxy** once HTTPS works, so browsers refuse to ever talk to the site over plain HTTP: add the response header `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`. Set this at the **edge proxy that terminates TLS**, not in the app — ContactSheet also supports plain-HTTP LAN deployments, so the bundled stack deliberately doesn't send HSTS itself. In Nginx Proxy Manager it's the proxy host's **SSL → "HSTS Enabled"** toggle; in Caddy it's on by default for HTTPS sites. (Only add `preload` if you intend to submit the domain to the [HSTS preload list](https://hstspreload.org/) — it's effectively permanent.)
 - Set `TRUSTED_PROXY_HOPS=2` in `.env`. Your proxy is a second hop in front of the bundled nginx, so without this the activity log and rate limiter see your proxy's IP for every visitor instead of the real client. (Leave it at the default `1` if nothing fronts the bundled nginx.)
 - If clients reach galleries on a **different domain** than your admin host, set the **Public base URL** in **Settings → General** so share links use the right origin. See **[[Sharing and Access]]**.
@@ -130,6 +139,8 @@ Run something like **Nginx Proxy Manager** or Caddy in front of the container:
   - **Caddy** — no default request-body limit, so usually nothing to do. Only if you explicitly set `request_body { max_size … }` for the site, raise it (e.g. `max_size 8GB`).
   - **Nginx Proxy Manager** — open the proxy host → **Advanced** tab → add `client_max_body_size 8g;`.
   - **plain nginx** — `client_max_body_size 8g;` in the site's `server`/`location` block.
+
+  The same applies to **client uploads** in galleries with *Allow large files* on — they use the same upload route and limits.
 
   Multi-gigabyte uploads also need generous timeouts; the bundled nginx already uses 1800s, so match that at the edge if your proxy has a short default.
 
@@ -209,11 +220,21 @@ Migrations run on start, so an update applies any new schema automatically.
 > ```
 > Also in 1.9.2: `TRUSTED_PROXY_HOPS=0` is honoured again, so if you run the app **directly exposed** with no proxy, set it — forwarded headers are now trusted only when a proxy is actually declared. The default (`1`, the bundled nginx) and the shipped Compose setup are unaffected.
 
+> **Upgrading to 1.9.4 / 1.10.0 with a host-mounted `nginx.conf`?** Several fixes live in `nginx.conf`. 1.9.4: `/uploads/` and `/branding/` send a single `Cache-Control` header (and a 404 there no longer picks up a 30-day cache). 1.10.0: it passes on your edge proxy's `X-Forwarded-Proto` (so the admin cookie is flagged Secure behind Nginx Proxy Manager without `COOKIE_SECURE`), drops the query string from its access log (gallery tokens travel as `?token=`), streams ZIP downloads unbuffered, and sends the `script-src 'none'` CSP on `/uploads/`. Take the new file from the repo and recreate the container:
+> ```bash
+> docker compose up -d --force-recreate nginx
+> ```
+> The compose file also gained log rotation and memory ceilings (see [Resources & health](#resources--health)) — copy those over if you maintain your own. Migration 0048 applies automatically.
+
+> **Upgrading to 1.13.0 — restoring a backup signs everyone out.** A restore no longer revives sessions you ended with *Sign out everywhere* or a password change after the backup was made; every restore now ends all admin sessions. The job-based public ZIP API (`POST /api/public/g/{token}/zip` and its status/download endpoints) was removed — the gallery itself only ever used the streaming download, so this only matters if you scripted against it. No migration.
+
 ## Backups
 
 ContactSheet has a built-in **full-instance backup & restore** — the simplest option for most setups.
 
-**In the app:** go to **Settings → Workspace → Backup & restore**. *Back up now* builds a single archive — the database plus uploads, branding, and watermarks — that you can download; *Restore* uploads one and swaps it into place. Backups run as a background job (like ZIP export), and a full backup can optionally drop the generated previews for a smaller archive (they're rebuilt on restore). The database is captured safely with SQLite's `VACUUM INTO` (never a naive copy of the live WAL file), and a restore keeps a rollback copy and refuses an archive made by a **newer** version.
+**In the app:** go to **Settings → General → Backup & restore**. *Create backup* builds a single archive that you can download — **Full** (database plus original photos, branding and watermarks) or **Settings & metadata only** (no photos, for when they're backed up elsewhere). Backups run as a background job (like ZIP export), and a full backup can optionally leave out the generated previews for a smaller archive (they're rebuilt after a restore). The database is captured safely with SQLite's `VACUUM INTO` (never a naive copy of the live WAL file), and photos uploaded while the backup is running are included too.
+
+*Restore from backup…* uploads an archive and swaps it into place. It keeps a rollback copy, refuses an archive made by a **newer** version (older ones are migrated forward), and **signs everyone out** — you included — so sign in again afterwards. While it runs, the instance answers with a short "restore in progress" message; if uploads or exports are still busy after 30 seconds, the restore is refused so you can retry once they've finished. Only one restore can run at a time.
 
 > **Archives are plaintext.** They contain the admin password hash and the instance secret key, so store them somewhere private. (Built-in encryption is a planned follow-up.)
 
@@ -227,13 +248,15 @@ docker compose exec backend python -m app.restore /data/exports/backups/<archive
 
 ## Resources & health
 
-The compose file sets modest limits (backend ~1 GB / 2 CPU, frontend ~512 MB) and a backend healthcheck on `/api/health`; the frontend waits for the backend to be healthy before starting. Adjust the limits in `docker-compose.yml` for your hardware.
+The compose file sets generous memory ceilings — backend `6g` (decoding a 250 MP original takes about 1 GB), frontend `1g`, nginx `512m`, the optional ML sidecar `4g` — overridable in `.env` via `BACKEND_MEMORY_LIMIT`, `FRONTEND_MEMORY_LIMIT`, `NGINX_MEMORY_LIMIT` and `ML_MEMORY_LIMIT`. Container logs are rotated (3 files × 10 MB each). Every service has a healthcheck, and the frontend and nginx wait for the backend to be healthy before starting.
+
+`GET /api/health` is the liveness check (it also reports the version); `GET /api/health/ready` reports the database, migrations, storage and ML sidecar separately and returns 503 only when the database is down.
 
 ## Optional: semantic content search
 
 Content search lets you find photos by what's *in* them ("car at sunset"), within a gallery or across your whole library. It runs an on-device, multilingual AI model (SigLIP 2) in a **separate, optional `ml` sidecar**.
 
-It's **off by default and opt-in** — the standard stack never starts it, so a normal deploy carries none of its weight, and **it changes nothing for an existing install until you turn it on**. On a low-power host you can simply leave it off: the **All Photos** view still browses your whole library and filters by filename, gallery name, and IPTC keywords without the model.
+It's **off by default and opt-in** — the standard stack never starts it, so a normal deploy carries none of its weight, and **it changes nothing for an existing install until you turn it on**. On a low-power host you can simply leave it off: the **All photos** view still browses your whole library and filters by filename, gallery name, and IPTC keywords without the model.
 
 **Turn it on** — start the extra container alongside your normal stack:
 
@@ -247,7 +270,7 @@ Add to `.env` so the backend can reach it:
 ML_SERVICE_URL=http://ml:8001
 ```
 
-Then enable it under **Settings → Content Search** (with an accuracy slider and live index progress). If the sidecar isn't running, that page detects it and explains how to start it, instead of offering a toggle that can't work.
+Then enable it under **Settings → Content search** (with an accuracy slider and live index progress). If the sidecar isn't running, that page detects it and explains how to start it, instead of offering a toggle that can't work.
 
 **Good to know:**
 

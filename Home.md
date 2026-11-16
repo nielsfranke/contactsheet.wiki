@@ -6,11 +6,11 @@ This wiki is the user guide for photographers running the app. For architecture 
 
 ## Guides
 
-- **[[Galleries and Organizing]]** — create galleries, nest them, upload photos & video, reorder and move things around.
+- **[[Galleries and Organizing]]** — create galleries, nest them, upload photos & video, reorder and move things around, and see where clients have been active.
 - **[[Lightroom Plugin]]** — export or publish straight from Lightroom Classic, and read client picks back into your catalog.
 - **[[Capture One Plugin]]** — publish straight from Capture One (macOS) into a gallery, with editable export recipes.
 - **[[Sharing and Access]]** — share links, custom URLs, passwords, expiry, and reverse-proxy domains.
-- **[[Client Review and Feedback]]** — Showcase vs Review modes, flags/likes/comments, annotations, collections, client uploads (with optional approval), live updates, downloads.
+- **[[Client Review and Feedback]]** — Showcase vs Review modes, flags/likes/comments, annotations, collections, client uploads (with optional approval), live updates, downloads, insights & analytics.
 - **[[Branding and Settings]]** — logo & masthead, accent color, footer, gallery defaults, watermarks, and where each setting lives.
 - **[[Self-Hosting and Deployment]]** — Docker Compose, environment variables, updating, and backups.
 - **[[Development]]** — run the backend & frontend locally to hack on the code.
@@ -21,7 +21,7 @@ This wiki is the user guide for photographers running the app. For architecture 
 
 1. **First-run setup.** On a fresh install, visiting `/admin` redirects you to `/setup`, where you choose your admin username and password. After that, normal login applies.
 2. **Make it yours.** Go to **Settings → Branding** to set your studio name, upload a logo, and pick an accent color. See **[[Branding and Settings]]**.
-3. **Create your first gallery.** From **All Galleries**, click **New gallery**, give it a title, and pick a mode (Showcase or Review). See **[[Galleries and Organizing]]**.
+3. **Create your first gallery.** From **All galleries**, click **New gallery**, give it a title, and pick a mode (Showcase or Review). See **[[Galleries and Organizing]]**.
 4. **Upload photos**, then **share the link**. See **[[Sharing and Access]]**.
 
 ## Concepts at a glance

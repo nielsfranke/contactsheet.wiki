@@ -94,7 +94,7 @@ services:
       start_period: 20s
 
   nginx:
-    image: nginx:alpine
+    image: nginx:1.27-alpine
     ports:
       - "8765:80"
     volumes:
@@ -243,10 +243,13 @@ Share links you send to clients will use this address automatically.
 
 - **Backups.** Everything lives in the `docker/contactsheet` folder — back that folder up (e.g. with
   Synology **Hyper Backup**) and you've backed up the whole app. ContactSheet also has a built-in
-  backup under **Settings → Backup & Restore**.
+  backup under **Settings → General → Backup & restore**.
 - **Updating to a new version.** In **Container Manager** → **Project** → select `contactsheet` →
   **Action** → there's an option to **pull** the latest images and restart. Your photos and settings
   are kept.
+- **Keep some free space.** If you let clients upload photos, each upload must leave at least 5 GB
+  free on the volume — below that, client uploads are refused with an "out of storage space" message
+  so the app's database never runs out of room. Your own uploads aren't affected by this reserve.
 - **Semantic photo search.** ContactSheet has an optional "search by what's in the photo" feature. It
   needs extra computing power and is **best left off on a NAS** — galleries work fully without it.
 - **Stuck?** In **Container Manager** → **Container**, click a container → **Log** to see what it

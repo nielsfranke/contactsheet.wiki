@@ -20,31 +20,39 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 # Point the default /data paths at a local dir (a backend/.env works too):
-export DB_URL=sqlite:////tmp/cs-dev.db UPLOAD_DIR=/tmp/cs-uploads
+export DB_URL=sqlite:////tmp/cs-dev/contactsheet.db UPLOAD_DIR=/tmp/cs-dev/uploads \
+       EXPORTS_DIR=/tmp/cs-dev/exports BRANDING_DIR=/tmp/cs-dev/branding \
+       WATERMARKS_DIR=/tmp/cs-dev/watermarks
 
 alembic upgrade head
 uvicorn app.main:app --reload --port 8000
 ```
 
-> The backend's defaults (`/data/...`) only exist inside the container. Without a local `DB_URL`/`UPLOAD_DIR` (and the other `*_DIR` paths) it will fail to start with a read-only-filesystem error.
+> The backend's defaults (`/data/...`) only exist inside the container. Without a local `DB_URL` and all four `*_DIR` paths it will fail to start with a read-only-filesystem error (uploads also spool under `EXPORTS_DIR/.tmp`).
 
 ## Frontend
 
 ```bash
 cd frontend
-cp .env.local.example .env.local
 npm install
 npm run dev   # http://localhost:3000
 ```
 
-The Next.js dev server proxies `/api/*` and `/uploads/*` to `http://localhost:8000`.
+The Next.js dev server proxies `/api/*` and `/uploads/*` to `http://localhost:8000` (set `NEXT_PUBLIC_API_BASE` to point it elsewhere).
 
 ## Checks
 
 ```bash
 # frontend
 npm run lint       # ESLint
+npm test           # Vitest unit tests
 npm run build      # production build + tsc --noEmit type-check
+
+# backend (from backend/, after pip install -r requirements-dev.txt)
+.venv/bin/pytest               # unit suite
+
+# end-to-end smoke test (from the repo root; boots its own isolated stack — see e2e/README.md)
+backend/.venv/bin/pytest e2e/
 
 # backend — create a migration after a model change
 .venv/bin/alembic revision -m "describe_change"

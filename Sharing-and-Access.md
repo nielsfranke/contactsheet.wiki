@@ -4,7 +4,7 @@ Every gallery has a public **share link**. Clients only ever see that link — n
 
 ## The share link
 
-Open a gallery and click **Share**. The dialog shows the full link (`https://your-domain/g/your-slug`) with a **Copy** button.
+Open a gallery and click **Share** (in the page heading or the sidebar). The dialog shows the full link (`https://your-domain/g/your-slug`) with a **Copy** button.
 
 ### Custom URLs (slugs)
 
@@ -14,19 +14,24 @@ The slug after `/g/` is editable. In the Share dialog you can:
 - **Random short** — an 8-character code.
 - **Custom** — type your own (lowercase letters, numbers, hyphens). You'll get a warning if it's already taken.
 
-A short, guessable slug is convenient but easier to find. If a gallery has **no password** and a non-random slug, the Share dialog warns you — add a password for anything sensitive.
+A short, guessable slug is convenient but easier to find. If a gallery has **no password** and a name-based or hand-picked slug, the Share dialog warns you — add a password for anything sensitive.
 
 ### Link previews
 
-When you paste a share link into iMessage, WhatsApp, Slack, Discord, and the like, it **unfurls** into a rich preview with the gallery's **name** and **cover image** (Open Graph / Twitter card) instead of a bare URL. Password-protected galleries reveal the name but **never** the cover. The preview is generated without touching your activity log — a link-scraper unfurl never counts as a client opening the gallery.
+When you paste a share link into iMessage, WhatsApp, Slack, Discord, and the like, it **unfurls** into a rich preview with the gallery's **name** and **cover image** (Open Graph / Twitter card) instead of a bare URL. Password-protected galleries reveal the name but **never** the cover. If the preview falls back to one of the gallery's photos, a watermark is applied to it just like in the gallery. The preview is generated without touching your activity log — a link-scraper unfurl never counts as a client opening the gallery.
 
 ## Passwords
 
-Set a **password** in the gallery's **Settings → Security**. Clients then hit a password gate before they can view the gallery. This is the privacy mechanism for guessable links.
+Set a **password** in the gallery's **Settings → Security** and click **Set**. Clients then hit a password gate before they can view the gallery. This is the privacy mechanism for guessable links.
+
+- **Changing** the password locks out everyone who entered the old one — they have to enter the new one.
+- **Remove** (next to the password field) takes the password off again, after a confirmation; anyone with the link can then open the gallery.
+- A password-protected gallery shows a **Password** chip in its page heading.
+- Its photos, and its uploaded header and cover images, are only served to visitors who have entered the password — a copied image link doesn't get around the gate.
 
 ## Expiration
 
-Give a gallery an **expiry date** in its settings to automatically cut off access after a deadline (e.g. a proofing window).
+Give a gallery an **expiry date** in its **Settings → Security** to automatically cut off access after a deadline (e.g. a proofing window). After that date the gallery, its photos and its header and cover images stop loading. The date shows as a chip in the gallery's page heading.
 
 ## Standalone access (hide parent navigation)
 

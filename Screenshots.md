@@ -1,14 +1,18 @@
 # Screenshots
 
-> Screenshots use placeholder photos from [pxhere](https://pxhere.com/) (CC0 / public domain).
+> Screenshots come from a reproducible demo instance (`demo/` in the repo) and use placeholder photos via [Lorem Picsum](https://picsum.photos/) (Unsplash License; see the [credits](https://github.com/nielsfranke/contactsheet/blob/main/demo/assets/CREDITS.md)).
 
 ## Admin — gallery library
-A file-browser navigator: a folder tree on the left, editorial cover cards for what's in the current folder.
+The gallery tree on the left; cover tiles with a **New** marker for fresh client activity, and folders that show a mosaic of their sub-galleries' covers.
 
 ![Admin gallery library](screenshots/02-admin-galleries.jpg)
 
+Prefer rows? Switch the overview to **list** (or a dense **compact** grid) from the toolbar.
+
+![Admin gallery library as a list](screenshots/15-overview-list.jpg)
+
 ## Admin — gallery detail & review
-Per-gallery sidebar (upload, download, filter by flag, collections) beside a clean photo canvas.
+A page heading with state chips (mode, review progress), the per-gallery sidebar, and the photo grid with flags and star ratings.
 
 ![Admin gallery detail](screenshots/04-admin-gallery.jpg)
 
@@ -28,9 +32,19 @@ Keyboard navigation, EXIF, comments, full-screen, and original-file download.
 ![Lightbox](screenshots/06-lightbox.jpg)
 
 ## Client gallery — Review mode
-Clients flag favourites, like, comment, and save photos into named collections.
+Clients flag, rate, like, comment, and save photos into named collections.
 
 ![Review mode](screenshots/09-collaboration-review.jpg)
+
+## Review lightbox
+Flags and stars side by side, a freehand annotation tied to its comment, and the zoom slider.
+
+![Review lightbox](screenshots/14-review-lightbox.jpg)
+
+## Analytics
+Views, downloads and engagement over a 7 / 30 / 90-day window, with trends, busiest galleries and reviewers.
+
+![Analytics dashboard](screenshots/13-analytics.jpg)
 
 ## Nested galleries
 A container gallery shows its sub-galleries as cover cards, with a breadcrumb for any nesting depth.
@@ -43,7 +57,7 @@ Every client gallery ends with your business footer (website, accent-coloured co
 ![Branding footer](screenshots/11-branding-footer.jpg)
 
 ## Settings
-Instance settings — branding, gallery defaults, workspace.
+Instance settings — branding, footer, gallery defaults, content search, workspace, notifications and more.
 
 ![Instance settings](screenshots/07-admin-settings.jpg)
 

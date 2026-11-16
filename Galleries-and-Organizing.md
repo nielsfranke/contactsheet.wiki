@@ -4,7 +4,7 @@ Everything you deliver lives in a **gallery**. Galleries can hold photos, videos
 
 ## Creating a gallery
 
-From **All Galleries**, click **New gallery**:
+From **All galleries**, click **New gallery**:
 
 - Give it a **title**.
 - Pick a **mode** — **Showcase** (a polished, view-only gallery) or **Review** (a feedback space). You can change this later and even set which mode the client view *starts* in. See **[[Client Review and Feedback]]**.
@@ -16,40 +16,50 @@ Everything else (look, downloads, passwords, watermarks…) is configured afterw
 
 ### Sub-galleries
 
-Inside a gallery's admin view, use the **Sub-Galleries** section to create a child gallery. A new sub-gallery **inherits its parent's look & behaviour**, so a multi-part delivery stays consistent. New top-level galleries instead start from your **mode presets** (Settings → Gallery Defaults).
+Inside a gallery's admin view, click **Create sub-gallery** in the **Sub-Galleries** section (or **New sub-gallery** in the sidebar's **More actions** menu — a gallery with photos but no sub-galleries doesn't show the section). A new sub-gallery **inherits its parent's look & behaviour**, so a multi-part delivery stays consistent. New top-level galleries instead start from your **mode presets** (Settings → Gallery defaults).
 
 #### Sub-gallery templates (per mode)
 
 A folder can carry its own template for each mode — set them under the folder's **Settings → General → "Sub-gallery defaults"**. New sub-galleries created inside it start from the template that matches **their** mode, so one customer folder can mix Review sub-galleries ("Work in progress") and Showcase sub-galleries ("Final delivery") without styling each one by hand.
 
 - Templates are **inherited down the whole tree**, so a template set on the customer folder also applies inside its sub-folders.
-- Create a sub-gallery in a **different mode than its parent** and it starts from the standard preset for that mode (or the folder's own template for it) — not from the parent's wrong-mode look.
-- **"Apply to all sub-galleries"** (the footer button in gallery settings) pushes the current look & behaviour to **every nested level**, not just the direct children. It deliberately **does not change any sub-gallery's mode**, so a folder can keep mixed Review and Showcase children.
+- Create a sub-gallery in a **different mode than its parent** and it starts from the standard preset for that mode (or the folder's own template for it) — not from the parent's wrong-mode look. Job-level settings — client upload, approval and the expiry date — still come from the parent.
+- **"Apply to all sub-galleries"** (the footer button in gallery settings) pushes the current look & behaviour — look, review features, downloads, client upload and expiry — to **every nested level**, not just the direct children. It asks first, naming how many sub-galleries will be overwritten. It deliberately **does not apply** the **mode** (so a folder can keep mixed Review and Showcase children), the **password**, or **"Allow large files"** — those stay per gallery.
 
 ## The gallery library
 
-**All Galleries** is a file browser:
+**All galleries** is your home view:
 
-- The **left rail** is a folder tree — your "where am I".
-- The **canvas** shows what's inside the current folder, as cover cards.
-- **One-click rule:** a card with sub-galleries **browses into it**; a card with no sub-galleries (a leaf) **opens its detail page** to manage photos.
-- A folder that *also* has its own photos shows a **"View photos"** card as the first cell.
-- To open the detail/settings of a folder you've browsed into, use the **gear** on the current breadcrumb crumb.
+- The **left rail** is the full gallery tree — your "where am I". Filter it, expand folders, or add a sub-gallery right from a row.
+- The **overview** shows your top-level galleries. Clicking any of them opens its **gallery page**: a folder (sub-galleries but no photos of its own) leads with its sub-galleries, a gallery with photos leads with the photo grid and lists any sub-galleries below it.
+- **Pinned** galleries (**Pin to top** on a tile or row) sit on a shelf above the main list, from anywhere in the tree. A pinned gallery shows only there, not again in the list below.
+- **Sort** by **Date**, **Name**, **Photos** or **Activity**; click the active sort again to reverse it. Folder counts and the Photos sort include everything in the folder's sub-galleries.
+- **View** — on larger screens, switch between a **grid** of covers, a dense **compact** grid, or **list** rows from the toolbar. Phones have their own grid / list toggle. A gallery page's sub-galleries follow the same choice. Both are also in **Settings → Workspace**.
+- **Folder mosaic** — a folder without a cover of its own shows up to four of its sub-galleries' covers instead of a plain name tile (switchable in **Settings → Workspace**).
+- **All photos** — the tab next to *Galleries* browses every photo across your library (filter by name or keyword, or search by content when the optional content search is on — see **[[Self-Hosting and Deployment]]**); clicking one opens it in its gallery.
 
-The current folder is in the URL (`/admin/galleries?folder=…`), so Back, refresh, and bookmarks all work.
+![All galleries: the gallery tree on the left, cover tiles with "New" markers and a folder mosaic](screenshots/02-admin-galleries.jpg)
 
-![All Galleries: a folder tree on the left, cover cards for the current folder](screenshots/02-admin-galleries.jpg)
+![The same overview as list rows](screenshots/15-overview-list.jpg)
+
+### New client activity
+
+Galleries where a client has done something since you last opened them are marked **New** — on overview tiles and list rows, and with a dot in the sidebar tree. That covers flags, ratings, likes, votes, comments, annotations, uploads, downloads and collections (not plain views); a folder lights up when any of its sub-galleries does. Opening the gallery clears the mark. The **Activity** sort puts the galleries with the most recent client activity first.
+
+### The gallery page
+
+The heading of each gallery page shows its name and subtitle plus small **chips** for its mode, a password, the expiry date and — for review galleries — the review progress (e.g. *12 of 40 reviewed*, counting photos with any client feedback). Each chip opens the setting behind it (or **Insights**, for the progress chip). **Preview** opens the client view in a new tab; **Share** opens the share-link dialog.
 
 ## Uploading photos & video
 
-Open a gallery and **drag files onto the upload zone**, or click **Upload**. Progress is shown while images are processed into thumbnails and previews in the background.
+Open a gallery and **drag files or folders onto the page**, or click **Upload files** (once a gallery has photos, the upload panel shrinks to a one-line bar; **Add files** in the sidebar works too). Progress is shown while images are processed into thumbnails and previews in the background.
 
 ![A gallery's admin view: per-gallery sidebar beside the photo grid and upload zone](screenshots/04-admin-gallery.jpg)
 
 **Photos** — JPEG, PNG, WebP, **TIFF**, **PSD**, and **camera RAW** (CR2, CR3, NEF, ARW, RAF, ORF, RW2, DNG, and more) are all accepted. Your original files are stored and downloaded untouched; the gallery, lightbox, and ZIP exports use fast JPEG previews generated on upload. A few deliberate limits keep the app lean on a modest self-hosted box:
 
 - **RAW** is previewed from the **camera's embedded JPEG** — no slow demosaic and no heavyweight RAW engine baked into the image. Modern cameras embed a full-resolution preview; some older compacts embed only a small one, so their preview is lower-res. The original RAW always downloads in full.
-- **PSD** shows its flattened composite — save with *Maximize Compatibility* in Photoshop so a preview is embedded; layers aren't read. **PSB** (Photoshop large-document) uploads too; its preview comes from the small thumbnail embedded in the file header, so the tile is lower-res, and PSB files are skipped by content search.
+- **PSD** shows its flattened composite — save with *Maximize Compatibility* in Photoshop so a preview is embedded; layers aren't read. 8- and 16-bit files (grayscale, RGB, CMYK) are previewed in full; anything else (e.g. 32-bit HDR, Lab) falls back to Photoshop's embedded thumbnail, or is kept as a download-only file without a preview. **PSB** (Photoshop large-document) uploads too; its preview comes from the small thumbnail embedded in the file header, so the tile is lower-res, and PSB files are skipped by content search.
 - **Size limits:** **300 MB** per regular photo, and **8 GB** for Photoshop `.psd`/`.psb` and TIFF working files. Both are configurable — but a reverse proxy in front of the app must allow the same, see **[[Self-Hosting and Deployment]]**. Unrecognized files are rejected with a clear message.
 - **Resolution limit:** up to **250 megapixels** per photo — enough for high-end medium format (Phase One 150 MP, GFX 100) and large panorama stitches. Larger files are rejected instead of producing a broken thumbnail.
 - **Colour is managed.** Previews are converted to sRGB and tagged, so wide-gamut originals (Adobe RGB, ProPhoto, Display-P3) display with correct, saturated colour instead of looking washed out. Your originals are never altered.
@@ -77,8 +87,8 @@ Third-party clients that upload via an API token (the Lightroom and Capture One 
 
 Inside a gallery:
 
-- **Reorder** — with **Manual** sort active, drag thumbnails to set their order.
-- **Sort** — by Manual, File Name, Date Added, or **Capture Date** (EXIF `DateTimeOriginal`; photos without a capture date sort last). The sort you pick is **remembered as your default** for the next gallery, and the client gallery starts from that same default (the **All Galleries** overview sorts by date, newest first).
+- **Reorder** — with **Manual** sort active, drag thumbnails to set their order (paused while a filter or collection narrows the grid).
+- **Sort** — by Manual, File Name, Date Added, or **Capture Date** (EXIF `DateTimeOriginal`; photos without a capture date sort last), plus Rating in stars mode. The sort you pick is **remembered as your default** for the next gallery, and the client gallery starts from that same default — Capture Date included, even when the gallery doesn't show EXIF to clients.
 - **Group** — optionally group the grid by color flag (or by star rating, in stars mode).
 - **Filter** — by filename, flag/rating, or comments.
 - **Copy filenames** — export the current (filtered) selection as a filename list to **Copy to clipboard** or **Download** as a file: a plain `.txt` list (paste into Lightroom's Filename filter, Capture One, Photo Mechanic) or a `.csv` review sheet with one row per photo (`filename, rating, flag, likes, comments`). Choose the separator, optionally strip extensions (so `IMG_1234` matches the RAW too), and optionally fold in every photo from nested sub-galleries.
@@ -98,14 +108,14 @@ Inside a gallery:
 You can rearrange the whole tree by dragging:
 
 - Drag a gallery **onto another** to nest it inside.
-- Drag it onto the **"Drop here to move to top level"** strip above the grid to un-nest it.
-- Dragging is **always on** in **All Galleries** — drag cover cards onto each other or onto a folder in the left tree; every move shows an **Undo** toast. (On touch devices, use the tile's **kebab → "Move to gallery…"** picker instead.)
+- Drag it onto the **"Drop here to move to top level"** strip above the overview to un-nest it.
+- Dragging is **always on** — drag cover cards onto each other or onto a gallery in the left tree; every move shows an **Undo** toast. (On touch devices, where the drop strip is hidden, use **More actions → Move gallery** in the gallery's sidebar instead.)
 
 Nesting is **unlimited**. The only thing blocked is moving a gallery into itself or one of its own descendants.
 
 ## Deleting
 
-Galleries and photos are **soft-deleted** (recoverable at the data level, hidden from the UI). Deleting a gallery **cascades to its entire sub-tree**.
+Galleries and photos are **soft-deleted** (recoverable at the data level, hidden from the UI). Deleting a gallery **cascades to its entire sub-tree**. A photo whose processing failed shows *Failed* and can be deleted from its hover button.
 
 ---
 
