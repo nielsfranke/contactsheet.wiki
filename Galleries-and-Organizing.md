@@ -16,7 +16,7 @@ Everything else (look, downloads, passwords, watermarks…) is configured afterw
 
 ### Sub-galleries
 
-Inside a gallery's admin view, click **Create sub-gallery** in the **Sub-Galleries** section (or **New sub-gallery** in the sidebar's **More actions** menu — a gallery with photos but no sub-galleries doesn't show the section). A new sub-gallery **inherits its parent's look & behaviour**, so a multi-part delivery stays consistent. New top-level galleries instead start from your **mode presets** (Settings → Gallery defaults).
+Inside a gallery's admin view, click **Create sub-gallery** in the **Sub-galleries** section (or **New sub-gallery** in the sidebar's **More actions** menu — a gallery with photos but no sub-galleries doesn't show the section). A new sub-gallery **inherits its parent's look & behaviour**, so a multi-part delivery stays consistent. New top-level galleries instead start from your **mode presets** (Settings → Gallery defaults).
 
 #### Sub-gallery templates (per mode)
 
@@ -88,7 +88,7 @@ Third-party clients that upload via an API token (the Lightroom and Capture One 
 Inside a gallery:
 
 - **Reorder** — with **Manual** sort active, drag thumbnails to set their order (paused while a filter or collection narrows the grid).
-- **Sort** — by Manual, File Name, Date Added, or **Capture Date** (EXIF `DateTimeOriginal`; photos without a capture date sort last), plus Rating in stars mode. The sort you pick is **remembered as your default** for the next gallery, and the client gallery starts from that same default — Capture Date included, even when the gallery doesn't show EXIF to clients.
+- **Sort** — by Manual, File name, Date added, or **Capture date** (EXIF `DateTimeOriginal`; photos without a capture date sort last), plus Rating in stars mode. The sort you pick is **remembered as your default** for the next gallery, and the client gallery starts from that same default — Capture date included, even when the gallery doesn't show EXIF to clients.
 - **Group** — optionally group the grid by color flag (or by star rating, in stars mode).
 - **Filter** — by filename, flag/rating, or comments.
 - **Copy filenames** — export the current (filtered) selection as a filename list to **Copy to clipboard** or **Download** as a file: a plain `.txt` list (paste into Lightroom's Filename filter, Capture One, Photo Mechanic) or a `.csv` review sheet with one row per photo (`filename, rating, flag, likes, comments`). Choose the separator, optionally strip extensions (so `IMG_1234` matches the RAW too), and optionally fold in every photo from nested sub-galleries.
