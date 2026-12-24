@@ -64,7 +64,7 @@ services:
     restart: unless-stopped
 
   nginx:
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     ports: ["${PORT:-8765}:80"]
     volumes:
       - ./uploads:/data/uploads:ro
@@ -99,6 +99,7 @@ All are optional — leave them blank to use the setup wizard. Set them in `.env
 | `PORT` | `8765` | Host port nginx is exposed on. |
 | `COOKIE_SECURE` | `false` | Forces the admin cookie to be flagged Secure. Usually unnecessary: the cookie is flagged Secure automatically whenever the request arrives over HTTPS (your proxy's `X-Forwarded-Proto`). |
 | `TRUSTED_PROXY_HOPS` | `1` | Number of trusted reverse proxies in front of the app. `1` = the bundled nginx only. Set `2` when an **extra** proxy fronts the stack (e.g. Nginx Proxy Manager / Caddy → bundled nginx) so rate limiting and the activity log see the real client IP, not the proxy's. Set `0` if the app is directly exposed with no proxy at all — forwarded headers are then ignored entirely, so a spoofed `X-Forwarded-For` can't slip past rate limiting. |
+| `TRASH_RETENTION_DAYS` | `30` | Days the files of deleted photos and galleries stay on disk (in `uploads/.trash`, no longer reachable through the web) before they are erased. `0` erases them right away. |
 | `ACCESS_TOKEN_TTL` | `86400` (24h) | Admin session length for a normal login. |
 | `REMEMBER_TOKEN_TTL` | `2592000` (30d) | Admin session length when "Remember me" is checked. |
 | `REGISTRY` / `TAG` | `ghcr.io/nielsfranke` / `latest` | Image source when pulling pre-built images. |
@@ -227,6 +228,11 @@ Migrations run on start, so an update applies any new schema automatically.
 > The compose file also gained log rotation and memory ceilings (see [Resources & health](#resources--health)) — copy those over if you maintain your own. Migration 0048 applies automatically.
 
 > **Upgrading to 1.13.0 — restoring a backup signs everyone out.** A restore no longer revives sessions you ended with *Sign out everywhere* or a password change after the backup was made; every restore now ends all admin sessions. The job-based public ZIP API (`POST /api/public/g/{token}/zip` and its status/download endpoints) was removed — the gallery itself only ever used the streaming download, so this only matters if you scripted against it. No migration.
+
+> **Upgrading to 1.15.0 — take the new `docker-compose.yml` and `nginx.conf` along.** The file addresses of deleted photos used to stay reachable; their files now move to a trash folder and are erased after 30 days (`TRASH_RETENTION_DAYS`). The first start does that for everything deleted earlier. nginx moves from 1.27, which no longer gets security fixes, to 1.30. Expiry dates now include the chosen day. If you maintain your own files, set the image to `nginx:1.30-alpine`, take `nginx.conf` from the repo and recreate the container:
+> ```bash
+> docker compose up -d --force-recreate nginx
+> ```
 
 ## Backups
 

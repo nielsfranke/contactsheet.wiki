@@ -94,7 +94,7 @@ services:
       start_period: 20s
 
   nginx:
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     ports:
       - "8765:80"
     volumes:

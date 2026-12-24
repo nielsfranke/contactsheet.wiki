@@ -31,7 +31,7 @@ Set a **password** in the gallery's **Settings → Security** and click **Set**.
 
 ## Expiration
 
-Give a gallery an **expiry date** in its **Settings → Security** to automatically cut off access after a deadline (e.g. a proofing window). After that date the gallery, its photos and its header and cover images stop loading. The date shows as a chip in the gallery's page heading.
+Give a gallery an **expiry date** in its **Settings → Security** to automatically cut off access after a deadline (e.g. a proofing window). The chosen day is included: the gallery stays open until midnight in your time zone. After that the gallery, its photos and its header and cover images stop loading. The date shows as a chip in the gallery's page heading.
 
 ## Standalone access (hide parent navigation)
 

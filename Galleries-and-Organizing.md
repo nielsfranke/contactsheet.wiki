@@ -115,7 +115,7 @@ Nesting is **unlimited**. The only thing blocked is moving a gallery into itself
 
 ## Deleting
 
-Galleries and photos are **soft-deleted** (recoverable at the data level, hidden from the UI). Deleting a gallery **cascades to its entire sub-tree**. A photo whose processing failed shows *Failed* and can be deleted from its hover button.
+Deleted galleries and photos disappear at once, and their files can no longer be opened by a direct link either. The files wait in a trash folder on the server for 30 days before they are erased and the disk space is freed (`TRASH_RETENTION_DAYS`, see [[Self-Hosting and Deployment]]). There is no trash view in the app. Deleting a gallery **cascades to its entire sub-tree**. A photo whose processing failed shows *Failed*; its hover buttons let you **try again** or delete it.
 
 ---
 
